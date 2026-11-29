@@ -179,7 +179,10 @@ button {
   align-items: center;
   gap: 48px;
   padding-block: 72px 94px;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--line) 45%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 100% 74px;
   background-position: 0 42px;
   background-repeat: repeat-y;
@@ -964,6 +967,7 @@ body[data-theme='dark'] .site-footer {
   }
 
   .hero-visual {
+    order: -1;
     width: min(100% - 13px, 410px);
     justify-self: center;
     padding-right: 13px;
@@ -1150,5 +1154,224 @@ body[data-theme='dark'] .site-footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== About facts ===== */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== Experience bullet points ===== */
+.experience-detail .experience-points {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.experience-detail .experience-points li {
+  position: relative;
+  max-width: 560px;
+  padding: 0 0 0 18px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.experience-detail .experience-points li::before {
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--coral);
+  content: '';
+}
+
+.hero-secondary a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Updates link + popup ===== */
+.nav-updates {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-updates:hover,
+.nav-updates:focus-visible {
+  color: var(--green);
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: dot-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(231 122 92 / 55%);
+  }
+
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 0 5px rgb(231 122 92 / 0%);
+  }
+}
+
+.nav-dot.is-hidden {
+  display: none;
+}
+
+.updates-dialog {
+  width: min(520px, calc(100% - 36px));
+  max-height: calc(100% - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(20 35 30 / 25%);
+}
+
+.updates-dialog::backdrop {
+  background: rgb(20 35 30 / 55%);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.updates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.updates-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.updates-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.updates-close:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.updates-body {
+  padding: 8px 22px 22px;
+}
+
+.updates-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.update-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.update-item:last-child {
+  border-bottom: 0;
+}
+
+.update-date {
+  color: var(--coral);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.update-item h3 {
+  margin: 4px 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.update-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.updates-empty {
+  margin: 0;
+  padding: 28px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .nav-updates {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-updates {
+    font-size: 10px;
   }
 }
