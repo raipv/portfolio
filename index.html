@@ -2,278 +2,308 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title id="pageTitle">Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Gururaj Rai is a QA Engineer focused on thoughtful manual and automated testing."
+    />
+    <meta name="theme-color" content="#f2f5ef" />
+    <title>Gururaj Rai | QA Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
-      <div id="photoPopup" class="popup" aria-hidden="true">
-        <img
-          id="popupImage"
-          class="popup-image"
-          alt="Profile Photo"
-          onclick="event.stopPropagation()"
-        />
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="Gururaj Rai, home">
+          <span class="wordmark-mark" aria-hidden="true">GR</span>
+          <span class="wordmark-name">Gururaj Rai<span>.</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-glyph" aria-hidden="true">◐</span>
+          <span class="theme-label">Theme</span>
+        </button>
       </div>
-
-      <div class="profile-container">
-        <img
-          id="profileImage"
-          alt="Profile Photo"
-          class="profile-photo"
-          onclick="openPhoto()"
-        />
-      </div>
-
-      <h1
-        id="name"
-        style="
-          font-size: 40px;
-          font-weight: 900;
-          color: #0077cc;
-          letter-spacing: 3px;
-          margin-bottom: 5px;
-        "
-      ></h1>
-
-      <p id="title"></p>
-      <nav>
-        <a href="#about">About</a> | <a href="#skills">Skills</a> |
-        <a href="#projects">Projects</a> |
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <button
-        id="themeToggle"
-        class="theme-toggle"
-        aria-label="Toggle dark mode"
-      >
-        🌙
-      </button>
-
-      <hr />
     </header>
 
-    <main>
-      <section id="about">
-        <h2>About</h2>
-        <article class="project">
-          <p id="aboutText"></p>
-        </article>
-      </section>
-
-      <section id="skills">
-        <h2>Skills</h2>
-        <article class="project">
-          <ul id="skillsList"></ul>
-        </article>
-      </section>
-
-      <section id="projects">
-        <h2>Projects</h2>
-        <div id="projectsList"></div>
-      </section>
-
-      <section id="contact">
-        <h2>Contact</h2>
-        <article class="project">
-          <p>Email: <a id="emailLink" href=""></a></p>
-          <p>
-            GitHub: <a id="githubLink" href="" target="_blank">link</a>
+    <main id="main">
+      <section class="hero page-shell" id="top" aria-labelledby="heroTitle">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span> QA ENGINEER ·
+            <span id="location">Mangalore</span>
           </p>
-        </article>
-      </section>
-
-      <div class="feedback-box">
-        <p class="feedback-title">Rate my Portfolio:</p>
-
-        <div class="star-rating">
-          <i class="star" data-value="1">★</i>
-          <i class="star" data-value="2">★</i>
-          <i class="star" data-value="3">★</i>
-          <i class="star" data-value="4">★</i>
-          <i class="star" data-value="5">★</i>
+          <h1 id="name">Gururaj Rai</h1>
+          <p class="hero-title" id="title">QA Engineer</p>
+          <h2 class="hero-statement" id="heroTitle">
+            Better testing.<br />
+            <span>More confident</span> releases.
+          </h2>
+          <p class="hero-description" id="aboutPreview">
+            I care about the details that make software feel reliable, useful,
+            and ready for the people who depend on it.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">
+              Explore my work <span aria-hidden="true">↘</span>
+            </a>
+            <a
+              class="button button-secondary"
+              href="./Gururaj%20Rai%20QA%20Automation%20Engineer%20%281%29.pdf"
+              download="Gururaj-Rai-CV.pdf"
+            >
+              Download CV <span aria-hidden="true">↓</span>
+            </a>
+            <a class="text-link" href="#contact"
+              >Get in touch <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="hero-secondary" id="secondaryTitle">Also a video editor</p>
         </div>
 
-        <p id="ratingResult" class="feedback-result"></p>
-      </div>
+        <div
+          class="hero-visual reveal"
+          aria-label="Portrait and QA engineering focus"
+        >
+          <div class="portrait-frame">
+            <img
+              id="profileImage"
+              src="image/rai.jpg"
+              alt="Portrait of Gururaj Rai"
+            />
+            <span class="portrait-index">01 / QUALITY IN PRACTICE</span>
+          </div>
+          <div class="focus-panel">
+            <div class="focus-heading">
+              <span>AREAS OF FOCUS</span>
+              <span class="focus-indicator"><i></i> ACTIVE</span>
+            </div>
+            <ul class="focus-list">
+              <li>
+                <span>01</span> Manual testing <b aria-hidden="true">↗</b>
+              </li>
+              <li>
+                <span>02</span> Test automation <b aria-hidden="true">↗</b>
+              </li>
+              <li>
+                <span>03</span> Playwright · WebdriverIO
+                <b aria-hidden="true">↗</b>
+              </li>
+            </ul>
+          </div>
+          <span class="visual-stamp" aria-hidden="true"
+            >TEST<br />THINK<br />REFINE</span
+          >
+        </div>
+
+        <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section
+        class="about-section section-band"
+        id="about"
+        aria-labelledby="aboutHeading"
+      >
+        <div class="page-shell about-grid">
+          <div class="section-label reveal">
+            <span class="section-number">01</span>
+            <span>THE PERSON<br />BEHIND THE TESTS</span>
+          </div>
+          <div class="about-copy reveal">
+            <h2 class="section-heading" id="aboutHeading">
+              I look for the small things that make a big difference.
+            </h2>
+            <p id="aboutText">
+              I’m a QA Engineer from Mangalore with a strong focus on software
+              quality and user satisfaction. I’m passionate about testing,
+              finding issues early, and helping teams deliver reliable,
+              high-performing applications.
+            </p>
+            <a class="text-link" href="#contact"
+              >A little more about working together
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="about-note reveal">
+            <span class="note-mark" aria-hidden="true">“</span>
+            <p>
+              Curiosity finds the edge cases. Care makes the experience better.
+            </p>
+            <span class="note-caption">A TESTING MINDSET</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="skills-section page-shell"
+        id="skills"
+        aria-labelledby="skillsHeading"
+      >
+        <div class="section-topline reveal">
+          <div class="section-label">
+            <span class="section-number">02</span>
+            <span>TOOLS OF THE TRADE</span>
+          </div>
+          <h2 class="section-heading" id="skillsHeading">
+            A practical toolkit<br />for better quality.
+          </h2>
+          <p class="section-aside">
+            The tools I use to explore, verify, and improve software.
+          </p>
+        </div>
+        <div id="skillsList" class="skill-groups">
+          <div class="skill-group">
+            <h3>Testing</h3>
+            <ul>
+              <li>Manual testing</li>
+              <li>Automation testing</li>
+              <li>Playwright</li>
+              <li>WebdriverIO</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Development</h3>
+            <ul>
+              <li>Java</li>
+              <li>HTML / CSS / JavaScript</li>
+              <li>JDBC / MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <ul>
+              <li>Jira</li>
+              <li>VS Code</li>
+              <li>Jenkins</li>
+              <li>GitHub</li>
+              <li>Cursor</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="experience-section section-band"
+        id="projects"
+        aria-labelledby="projectsHeading"
+      >
+        <div class="page-shell">
+          <div class="experience-intro reveal">
+            <div class="section-label">
+              <span class="section-number">03</span>
+              <span>EXPERIENCE</span>
+            </div>
+            <h2 class="section-heading" id="projectsHeading">
+              Quality work,<br />in the real world.
+            </h2>
+            <p>
+              Current work and the testing responsibilities I bring to the team.
+            </p>
+          </div>
+          <div id="projectsList" class="experience-list">
+            <article class="experience-item reveal">
+              <div class="experience-meta">
+                <span>CURRENT ROLE</span><span>QA ENGINEERING</span>
+              </div>
+              <div class="experience-main">
+                <div>
+                  <h3>Eva.ai</h3>
+                  <p>QA Engineer</p>
+                </div>
+                <div class="experience-detail">
+                  <p>
+                    Contributing to product quality through manual and automated
+                    testing.
+                  </p>
+                  <ul>
+                    <li>Manual testing</li>
+                    <li>Automation testing</li>
+                  </ul>
+                </div>
+                <span class="experience-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="contact-section"
+        id="contact"
+        aria-labelledby="contactHeading"
+      >
+        <div class="page-shell contact-inner reveal">
+          <div class="section-label">
+            <span class="section-number">04</span>
+            <span>LET’S CONNECT</span>
+          </div>
+          <div class="contact-content">
+            <p class="eyebrow">HAVE A PROJECT OR ROLE IN MIND?</p>
+            <h2 id="contactHeading">
+              Let’s make<br /><span>quality count.</span>
+            </h2>
+            <a
+              class="contact-email"
+              id="emailLink"
+              href="mailto:gururajraipv98@gmail.com"
+              >gururajraipv98@gmail.com <span aria-hidden="true">↗</span></a
+            >
+            <div class="contact-links">
+              <a
+                id="githubLink"
+                href="https://github.com/raipv"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub <span aria-hidden="true">↗</span></a
+              >
+              <a
+                id="linkedinLink"
+                href="https://www.linkedin.com/in/raipv"
+                target="_blank"
+                rel="noreferrer"
+                >LinkedIn <span aria-hidden="true">↗</span></a
+              >
+              <span class="contact-location" id="contactLocation"
+                >Based in Mangalore</span
+              >
+            </div>
+          </div>
+          <span class="contact-orbit" aria-hidden="true">GR</span>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <hr />
-      <small>© <span id="year"></span> <span id="footerName"></span></small>
+    <footer class="site-footer">
+      <div class="page-shell footer-inner">
+        <span
+          >© <span id="year"></span>
+          <span id="footerName">Gururaj Rai</span></span
+        >
+        <span>BUILT WITH CURIOSITY & CARE</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
     </footer>
-
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
-   
-   <script>
-      // Wait for the DOM to load, and wait a tiny bit for the JSON data to render
-      document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-          const fadeElements = document.querySelectorAll('.fade-in');
-
-          const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15 // Triggers when 15% of the element is visible
-          };
-
-          const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Optional: Stop observing once it's visible so it doesn't animate again when scrolling up
-                observer.unobserve(entry.target); 
-              }
-            });
-          }, observerOptions);
-
-          fadeElements.forEach(el => observer.observe(el));
-        }, 100); // 100ms delay ensures the JSON data has populated the DOM
-      });
-    </script>
-
-    <script>
-      async function loadPortfolioData() {
-        try {
-          const response = await fetch('data.json');
-          const data = await response.json();
-
-          // Update Document Title (Browser Tab)
-          document.title = `${data.name} — Portfolio`;
-
-          // Update Images
-          document.getElementById('popupImage').src = data.profileImage;
-          document.getElementById('profileImage').src = data.profileImage;
-
-          // Update Name, Title, and Footer Name
-          document.getElementById('name').textContent = data.name;
-          document.getElementById('title').textContent = data.title;
-          document.getElementById('footerName').textContent = data.name;
-
-          // Update About Section
-          document.getElementById('aboutText').textContent = data.about.text;
-
-          // Update Skills
-          const skillsList = document.getElementById('skillsList');
-          skillsList.innerHTML = '';
-          data.skills.forEach(skill => {
-            const li = document.createElement('li');
-            li.textContent = skill;
-            skillsList.appendChild(li);
-          });
-
-          // Update Projects
-          const projectsList = document.getElementById('projectsList');
-          projectsList.innerHTML = '';
-          data.projects.forEach(project => {
-            const article = document.createElement('article');
-            article.className = 'project';
-
-            const h3 = document.createElement('h3');
-            h3.textContent = project.title;
-
-            const p = document.createElement('p');
-            p.textContent = project.description;
-
-            const ul = document.createElement('ul');
-            project.responsibilities.forEach(resp => {
-              const li = document.createElement('li');
-              li.textContent = resp;
-              ul.appendChild(li);
-            });
-
-            article.appendChild(h3);
-            article.appendChild(p);
-            article.appendChild(ul);
-            projectsList.appendChild(article);
-          });
-
-          // Update Contact
-          const emailLink = document.getElementById('emailLink');
-          emailLink.textContent = data.contact.email;
-          emailLink.href = 'mailto:' + data.contact.email;
-
-          const githubLink = document.getElementById('githubLink');
-          githubLink.href = data.contact.github;
-        } catch (error) {
-          console.error('Error loading portfolio data:', error);
-        }
-      }
-
-      // Load data when page loads
-      document.addEventListener('DOMContentLoaded', loadPortfolioData);
-    </script>
-
-    <script>
-      function openPhoto() {
-        const popup = document.getElementById('photoPopup');
-        popup.style.display = 'flex';
-        popup.setAttribute('aria-hidden', 'false');
-      }
-
-      document
-        .getElementById('photoPopup')
-        .addEventListener('click', function () {
-          this.style.display = 'none';
-          this.setAttribute('aria-hidden', 'true');
-        });
-
-      // Close popup when user scrolls
-      window.addEventListener('scroll', function () {
-        const popup = document.getElementById('photoPopup');
-        if (popup.style.display === 'flex') {
-          popup.style.display = 'none';
-          popup.setAttribute('aria-hidden', 'true');
-        }
-      });
-    </script>
-
-    <script>
-      const toggleBtn = document.getElementById('themeToggle');
-      const currentTheme = localStorage.getItem('theme');
-
-      if (currentTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-        toggleBtn.textContent = '☀️';
-      }
-
-      toggleBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-
-        if (document.body.classList.contains('dark-mode')) {
-          toggleBtn.textContent = '☀️';
-          localStorage.setItem('theme', 'dark');
-        } else {
-          toggleBtn.textContent = '🌙';
-          localStorage.setItem('theme', 'light');
-        }
-      });
-    </script>
-    <script>
-      // Star rating logic (click / tap only)
-      const stars = document.querySelectorAll('.feedback-box .star');
-      const ratingResult = document.getElementById('ratingResult');
-      let selectedRating = 0;
-
-      stars.forEach((star) => {
-        star.addEventListener('click', () => {
-          const value = parseInt(star.dataset.value);
-          selectedRating = value;
-          highlightStars(selectedRating);
-          // ratingResult.textContent = `You rated: ${selectedRating} / 5 ⭐`;
-        });
-      });
-
-      function highlightStars(count) {
-        stars.forEach((s) => {
-          const starValue = parseInt(s.dataset.value);
-          s.classList.toggle('selected', starValue <= count);
-        });
-      }
-    </script>
   </body>
 </html>

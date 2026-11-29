@@ -1,29 +1,44 @@
 {
-  "name": "GURURAJ RAI",
+  "name": "Gururaj Rai",
+  "headline": "QA Engineer",
+  "secondaryTitle": "Video Editor",
   "title": "QA Engineer / Video Editor",
   "location": "Mangalore",
+  "heroSummary": "I help teams find issues early and deliver reliable, high-performing software through thoughtful manual and automated testing.",
   "profileImage": "image/rai.jpg",
   "about": {
-    "text": "Hi, I'm Gururaj Rai, a QA Engineer from Mangalore with a strong focus on ensuring software quality and user satisfaction. I'm passionate about testing, finding issues early, and helping teams deliver reliable, high-performing applications."
+    "text": "I’m a QA Engineer from Mangalore with a strong focus on software quality and user satisfaction. I’m passionate about testing, finding issues early, and helping teams deliver reliable, high-performing applications."
   },
   "skills": [
-    "Java",
-    "HTML / CSS / JavaScript",
-    "JDBC / MySQL",
-    "Playwright, wdio",
-    "Jira, VS Code, Jenkins, GitHub, Cursor"
+    {
+      "name": "Testing",
+      "items": [
+        "Manual testing",
+        "Automation testing",
+        "Playwright",
+        "WebdriverIO"
+      ]
+    },
+    {
+      "name": "Development",
+      "items": ["Java", "HTML / CSS / JavaScript", "JDBC / MySQL"]
+    },
+    {
+      "name": "Tools",
+      "items": ["Jira", "VS Code", "Jenkins", "GitHub", "Cursor"]
+    }
   ],
   "projects": [
     {
       "title": "Eva.ai",
-      "description": "Currently im Working QA Engineer.",
-      "responsibilities": [
-        "Manual Testing and Automation Testing"
-      ]
+      "role": "QA Engineer",
+      "description": "Contributing to product quality through manual and automated testing.",
+      "responsibilities": ["Manual testing", "Automation testing"]
     }
   ],
   "contact": {
     "email": "gururajraipv98@gmail.com",
-    "github": "https://github.com/raipv"
+    "github": "https://github.com/raipv",
+    "linkedin": "https://www.linkedin.com/in/raipv"
   }
 }
