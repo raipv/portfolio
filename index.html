@@ -3,22 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gururaj Rai | QA Automation Engineer</title>
     <meta
       name="description"
-      content="Gururaj Rai is a QA Engineer focused on thoughtful manual and automated testing."
+      content="Gururaj Rai is a QA Engineer with 2+ years of experience in manual testing and E2E automation using Playwright and WebdriverIO."
     />
     <meta name="theme-color" content="#f2f5ef" />
-    <title>Gururaj Rai | QA Engineer</title>
+    <link rel="canonical" href="https://raipv.github.io/portfolio/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Link preview (WhatsApp, LinkedIn, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gururaj Rai | QA Automation Engineer" />
+    <meta
+      property="og:description"
+      content="QA Engineer with 2+ years of experience in manual testing and E2E automation using Playwright and WebdriverIO."
+    />
+    <meta property="og:url" content="https://raipv.github.io/portfolio/" />
+    <meta
+      property="og:image"
+      content="https://raipv.github.io/portfolio/image/rai.jpg"
+    />
+    <meta name="twitter:card" content="summary" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <script src="script.js?v=4" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gururaj Rai P V",
+        "jobTitle": "QA Automation Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "CalibreCode Solutions Pvt. Ltd."
+        },
+        "url": "https://raipv.github.io/portfolio/",
+        "sameAs": [
+          "https://www.linkedin.com/in/raipv/",
+          "https://github.com/raipv"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <script>
+      // Apply saved or system theme before first paint to avoid a flash
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {
+          theme = null;
+        }
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        document.body.setAttribute('data-theme', theme);
+      })();
+    </script>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -33,6 +86,18 @@
           <a href="#skills">Skills</a>
           <a href="#projects">Experience</a>
           <a href="#contact">Contact</a>
+          <button
+            class="nav-updates"
+            id="updatesOpen"
+            type="button"
+            aria-haspopup="dialog"
+          >
+            Updates<span
+              class="nav-dot"
+              id="updatesDot"
+              aria-hidden="true"
+            ></span>
+          </button>
         </nav>
 
         <button
@@ -56,14 +121,15 @@
             <span id="location">Mangalore</span>
           </p>
           <h1 id="name">Gururaj Rai</h1>
-          <p class="hero-title" id="title">QA Engineer</p>
+          <p class="hero-title" id="title">QA Automation Engineer</p>
           <h2 class="hero-statement" id="heroTitle">
             Better testing.<br />
             <span>More confident</span> releases.
           </h2>
           <p class="hero-description" id="aboutPreview">
-            I care about the details that make software feel reliable, useful,
-            and ready for the people who depend on it.
+            2+ years of manual testing and end-to-end automation with Playwright
+            and WebdriverIO, focused on reliable tests and catching issues
+            before release.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">
@@ -71,7 +137,7 @@
             </a>
             <a
               class="button button-secondary"
-              href="./Gururaj%20Rai%20QA%20Automation%20Engineer%20%281%29.pdf"
+              href="Gururaj-Rai-CV.pdf"
               download="Gururaj-Rai-CV.pdf"
             >
               Download CV <span aria-hidden="true">↓</span>
@@ -81,6 +147,13 @@
             >
           </div>
           <p class="hero-secondary" id="secondaryTitle">Also a video editor</p>
+          <!--
+            To show your video work, replace the line above with:
+            <p class="hero-secondary">
+              Also a video editor ·
+              <a href="YOUR_REEL_LINK" target="_blank" rel="noopener noreferrer">Watch my work ↗</a>
+            </p>
+          -->
         </div>
 
         <div
@@ -92,6 +165,8 @@
               id="profileImage"
               src="image/rai.jpg"
               alt="Portrait of Gururaj Rai"
+              decoding="async"
+              fetchpriority="high"
             />
             <span class="portrait-index">01 / QUALITY IN PRACTICE</span>
           </div>
@@ -136,11 +211,30 @@
               I look for the small things that make a big difference.
             </h2>
             <p id="aboutText">
-              I’m a QA Engineer from Mangalore with a strong focus on software
-              quality and user satisfaction. I’m passionate about testing,
-              finding issues early, and helping teams deliver reliable,
-              high-performing applications.
+              I’m a QA Engineer with 2+ years of experience in manual testing
+              and end-to-end automation using Playwright and WebdriverIO. I work
+              on regression, smoke, UI and feature testing, investigate
+              automation failures, and help keep tests reliable as the product
+              grows.
             </p>
+            <dl class="facts">
+              <div>
+                <dt>EXPERIENCE</dt>
+                <dd>2+ years in QA</dd>
+              </div>
+              <div>
+                <dt>CURRENT ROLE</dt>
+                <dd>QA Engineer, CalibreCode Solutions</dd>
+              </div>
+              <div>
+                <dt>EDUCATION</dt>
+                <dd>B.E. Computer Science, 2024</dd>
+              </div>
+              <div>
+                <dt>LANGUAGES</dt>
+                <dd>English, Hindi, Kannada, Tulu</dd>
+              </div>
+            </dl>
             <a class="text-link" href="#contact"
               >A little more about working together
               <span aria-hidden="true">↗</span></a
@@ -175,30 +269,40 @@
         </div>
         <div id="skillsList" class="skill-groups">
           <div class="skill-group">
-            <h3>Testing</h3>
+            <h3>Manual testing</h3>
             <ul>
-              <li>Manual testing</li>
-              <li>Automation testing</li>
-              <li>Playwright</li>
-              <li>WebdriverIO</li>
+              <li>Bug reporting</li>
+              <li>Bug verification</li>
+              <li>Feature ticket verification</li>
+              <li>Regression testing</li>
+              <li>Smoke testing</li>
+              <li>UI testing</li>
             </ul>
           </div>
           <div class="skill-group">
-            <h3>Development</h3>
+            <h3>Automation &amp; API</h3>
+            <ul>
+              <li>Playwright</li>
+              <li>WebdriverIO v8</li>
+              <li>E2E testing</li>
+              <li>Fixtures &amp; reusable components</li>
+              <li>Parallel &amp; serial execution</li>
+              <li>Test data management</li>
+              <li>REST API testing (basic)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Languages &amp; tools</h3>
             <ul>
               <li>Java</li>
-              <li>HTML / CSS / JavaScript</li>
-              <li>JDBC / MySQL</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Tools</h3>
-            <ul>
+              <li>JavaScript (basic)</li>
+              <li>SQL</li>
+              <li>Git / GitHub</li>
               <li>Jira</li>
-              <li>VS Code</li>
               <li>Jenkins</li>
-              <li>GitHub</li>
+              <li>Claude</li>
               <li>Cursor</li>
+              <li>n8n (basic)</li>
             </ul>
           </div>
         </div>
@@ -218,31 +322,79 @@
             <h2 class="section-heading" id="projectsHeading">
               Quality work,<br />in the real world.
             </h2>
-            <p>
-              Current work and the testing responsibilities I bring to the team.
-            </p>
+            <p>Current work, the testing I do day to day, and my education.</p>
           </div>
           <div id="projectsList" class="experience-list">
             <article class="experience-item reveal">
               <div class="experience-meta">
-                <span>CURRENT ROLE</span><span>QA ENGINEERING</span>
+                <span>CURRENT ROLE</span><span>AUG 2024 – PRESENT</span>
               </div>
               <div class="experience-main">
                 <div>
                   <h3>Eva.ai</h3>
                   <p>QA Engineer</p>
+                  <p>CalibreCode Solutions Pvt. Ltd.<br />Bangalore</p>
                 </div>
                 <div class="experience-detail">
                   <p>
-                    Contributing to product quality through manual and automated
-                    testing.
+                    End-to-end automation testing for eva.ai, alongside manual
+                    verification of new features.
                   </p>
+                  <ul class="experience-points">
+                    <li>
+                      Contributed to migrating E2E tests from WebdriverIO v8 to
+                      Playwright, improving framework maintainability.
+                    </li>
+                    <li>
+                      Applied team standards for fixtures, specs, reusable
+                      components, test independence and code organization.
+                    </li>
+                    <li>
+                      Built a two-phase Playwright workflow with shell scripts
+                      for parallel and serial test execution.
+                    </li>
+                    <li>
+                      Used Playwright API requests for test-data creation and
+                      cleanup, reducing repetitive UI setup and keeping tests
+                      independent.
+                    </li>
+                    <li>
+                      Worked with Playwright execution settings, including 3
+                      parallel workers and 2 retries.
+                    </li>
+                    <li>
+                      Ran Jenkins pipelines, analyzed test reports and
+                      investigated automation failures, alongside regression,
+                      smoke, UI and feature testing.
+                    </li>
+                  </ul>
                   <ul>
+                    <li>Playwright</li>
+                    <li>WebdriverIO v8</li>
+                    <li>Jenkins</li>
+                    <li>API test data</li>
                     <li>Manual testing</li>
-                    <li>Automation testing</li>
                   </ul>
                 </div>
                 <span class="experience-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article class="experience-item reveal">
+              <div class="experience-meta">
+                <span>EDUCATION</span><span>2024</span>
+              </div>
+              <div class="experience-main">
+                <div>
+                  <h3>B.E. Computer Science</h3>
+                  <p>KVG College of Engineering<br />Sullia, Karnataka</p>
+                </div>
+                <div class="experience-detail">
+                  <p>
+                    Bachelor of Engineering in Computer Science and Engineering,
+                    graduated 2024 with 70.27%.
+                  </p>
+                </div>
               </div>
             </article>
           </div>
@@ -275,15 +427,18 @@
                 id="githubLink"
                 href="https://github.com/raipv"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 >GitHub <span aria-hidden="true">↗</span></a
               >
               <a
                 id="linkedinLink"
-                href="https://www.linkedin.com/in/raipv"
+                href="https://www.linkedin.com/in/raipv/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 >LinkedIn <span aria-hidden="true">↗</span></a
+              >
+              <a href="Gururaj-Rai-CV.pdf" download="Gururaj-Rai-CV.pdf"
+                >Resume <span aria-hidden="true">↓</span></a
               >
               <span class="contact-location" id="contactLocation"
                 >Based in Mangalore</span
@@ -301,9 +456,49 @@
           >© <span id="year"></span>
           <span id="footerName">Gururaj Rai</span></span
         >
-        <span>BUILT WITH CURIOSITY & CARE</span>
+        <span>BUILT WITH CURIOSITY &amp; CARE</span>
         <a href="#top">BACK TO TOP ↑</a>
       </div>
     </footer>
+    <!--
+      UPDATES POPUP
+      - Each update is one <li class="update-item"> block below.
+      - To ADD an update: copy a block and paste it at the TOP of the list.
+      - To REMOVE an update: delete its block.
+      - If the list has no blocks, visitors see a friendly "no updates" message
+        and the small dot on the Updates link disappears.
+    -->
+    <dialog
+      class="updates-dialog"
+      id="updatesDialog"
+      aria-labelledby="updatesTitle"
+    >
+      <div class="updates-head">
+        <h2 id="updatesTitle">Updates</h2>
+        <button
+          class="updates-close"
+          id="updatesClose"
+          type="button"
+          aria-label="Close updates"
+        >
+          ×
+        </button>
+      </div>
+      <div class="updates-body">
+        <ul class="updates-list" id="updatesList">
+          <li class="update-item">
+            <span class="update-date">NOV 2026</span>
+            <h3>Open to work</h3>
+            <p>
+              I’m looking for a QA Engineer role in Mangalore. Get in touch
+              through the contact section.
+            </p>
+          </li>
+        </ul>
+        <p class="updates-empty" id="updatesEmpty" hidden>
+          Nothing new right now. Please check back soon.
+        </p>
+      </div>
+    </dialog>
   </body>
 </html>
