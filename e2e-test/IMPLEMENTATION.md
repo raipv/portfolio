@@ -9,19 +9,20 @@ site unless `BASE_URL` is explicitly set.
 
 ## Files and responsibilities
 
-| File                              | Purpose                                                                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `package.json`                    | Root-level `npm run test:e2e` shortcut.                                                                                              |
-| `.gitignore`                      | Excludes generated Playwright `test-results` and `playwright-report` output.                                                         |
-| `e2e-test/package.json`           | Isolated test package, with `test` and `test:headed` scripts and the `@playwright/test` and `http-server` development dependencies.  |
-| `e2e-test/package-lock.json`      | Pins the full E2E dependency tree so local and GitHub Actions installs are repeatable with `npm ci`.                                 |
-| `e2e-test/playwright.config.js`   | Configures Chromium, base URL, traces on failure, JSON/list reporters, test parallelism/retries, and the temporary local web server. |
-| `e2e-test/tests/smoke.spec.js`    | Contains the five user-facing smoke checks listed below.                                                                             |
-| `e2e-test/README.md`              | Short installation and run instructions.                                                                                             |
-| `.github/workflows/e2e-smoke.yml` | Runs the suite for PRs targeting `prd`, manual dispatch, and a daily production check; optionally notifies Slack.                    |
-| `.github/workflows/static.yml`    | Existing GitHub Pages deployment workflow; it deploys on pushes to `prd`. It is separate from the smoke test workflow.               |
+| File                                | Purpose                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `package.json`                      | Root-level `npm run test:e2e` shortcut.                                                                                              |
+| `.gitignore`                        | Excludes generated Playwright `test-results` and `playwright-report` output.                                                         |
+| `e2e-test/package.json`             | Isolated test package, with `test` and `test:headed` scripts and the `@playwright/test` and `http-server` development dependencies.  |
+| `e2e-test/package-lock.json`        | Pins the full E2E dependency tree so local and GitHub Actions installs are repeatable with `npm ci`.                                 |
+| `e2e-test/playwright.config.js`     | Configures Chromium, base URL, traces on failure, JSON/list reporters, test parallelism/retries, and the temporary local web server. |
+| `e2e-test/tests/smoke.spec.js`      | Contains the five user-facing smoke checks listed below.                                                                             |
+| `e2e-test/tests/regression.spec.js` | Adds detailed regression coverage for navigation/contact links, theme accessibility and persistence, and Updates dialog behavior.    |
+| `e2e-test/README.md`                | Short installation and run instructions.                                                                                             |
+| `.github/workflows/e2e-smoke.yml`   | Runs the suite for PRs targeting `prd`, manual dispatch, and a daily production check; optionally notifies Slack.                    |
+| `.github/workflows/static.yml`      | Existing GitHub Pages deployment workflow; it deploys on pushes to `prd`. It is separate from the smoke test workflow.               |
 
-## What the five tests cover
+## Smoke test coverage
 
 1. **Homepage and navigation:** verifies the document title, main heading,
    navigation, and the About, Skills, Experience, and Contact sections.
@@ -33,6 +34,18 @@ site unless `BASE_URL` is explicitly set.
    shown, and closes the dialog.
 5. **Mobile layout:** sets a 375-pixel viewport and checks for horizontal
    overflow.
+
+## Detailed regression coverage
+
+The regression spec adds three deeper checks:
+
+1. **Navigation and contact actions:** follows each primary navigation link,
+   verifies its destination section, and checks the CV download, email, GitHub,
+   and LinkedIn targets.
+2. **Theme state:** checks that the toggle's accessible label, pressed state,
+   body theme, and browser theme color stay in sync and persist across reloads.
+3. **Updates dialog:** verifies the current update and indicator state, then
+   checks dismissal with Escape and the close button.
 
 ## Install and run locally
 
@@ -94,8 +107,8 @@ The `Portfolio E2E smoke tests` workflow:
 2. Checks out the pull request's code and uses Node.js 20.
 3. Runs `npm ci` inside `e2e-test` using its lockfile.
 4. Installs Chromium and the Linux packages needed by Chromium.
-5. Runs `npm test`; Playwright starts the local static server and executes all
-   five tests headlessly.
+5. Runs `npm test`; Playwright starts the local static server and executes the
+   smoke and detailed regression specs headlessly.
 6. Always runs the Slack notification step. If `SLACK_WEBHOOK_URL` is
    configured, it posts the job result, pass/fail/flaky/skipped counts, branch,
    target, and Actions run link; if the secret is missing, it logs a skip

@@ -1,0 +1,99 @@
+/* eslint-env node */
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+});
+
+test('primary navigation and contact actions remain connected', async ({
+  page,
+}) => {
+  const sections = [
+    ['About', 'about', '#aboutHeading'],
+    ['Skills', 'skills', '#skillsHeading'],
+    ['Experience', 'projects', '#projectsHeading'],
+    ['Contact', 'contact', '#contactHeading'],
+  ];
+  const navigation = page.getByRole('navigation', {
+    name: 'Main navigation',
+  });
+
+  for (const [label, section, heading] of sections) {
+    await navigation.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect(page.locator(heading)).toBeVisible();
+  }
+
+  await page.getByRole('link', { name: /Explore my work/ }).click();
+  await expect(page).toHaveURL(/#projects$/);
+
+  const cvLink = page.getByRole('link', { name: /Download CV/ });
+  await expect(cvLink).toHaveAttribute('href', 'Gururaj-Rai-CV.pdf');
+  await expect(cvLink).toHaveAttribute('download', 'Gururaj-Rai-CV.pdf');
+  await expect(page.locator('#emailLink')).toHaveAttribute(
+    'href',
+    'mailto:gururajraipv98@gmail.com'
+  );
+  await expect(page.locator('#githubLink')).toHaveAttribute(
+    'href',
+    'https://github.com/raipv'
+  );
+  await expect(page.locator('#linkedinLink')).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/raipv/'
+  );
+});
+
+test('theme toggle keeps visual and accessible state in sync after reload', async ({
+  page,
+}) => {
+  await page.evaluate(() => localStorage.setItem('theme', 'light'));
+  await page.reload();
+
+  const toggle = page.locator('#themeToggle');
+  const body = page.locator('body');
+  const themeColor = page.locator('meta[name="theme-color"]');
+
+  await expect(body).toHaveAttribute('data-theme', 'light');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(toggle).toHaveAttribute('aria-label', 'Switch to dark theme');
+  await expect(themeColor).toHaveAttribute('content', '#f2f5ef');
+
+  await toggle.click();
+  await expect(body).toHaveAttribute('data-theme', 'dark');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveAttribute('aria-label', 'Switch to light theme');
+  await expect(themeColor).toHaveAttribute('content', '#17231f');
+
+  await page.reload();
+  await expect(body).toHaveAttribute('data-theme', 'dark');
+
+  await toggle.click();
+  await expect(body).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(body).toHaveAttribute('data-theme', 'light');
+});
+
+test('Updates dialog presents the current update and supports keyboard and button close', async ({
+  page,
+}) => {
+  const openButton = page.getByRole('button', { name: 'Updates' });
+  const updatesDot = page.locator('#updatesDot');
+  const dialog = page.getByRole('dialog', { name: 'Updates' });
+
+  await expect(updatesDot).not.toHaveClass(/is-hidden/);
+  await openButton.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.update-date')).toHaveText('NOV 2026');
+  await expect(dialog.locator('.update-item h3')).toHaveText('Open to work');
+  await expect(dialog).toContainText('QA Engineer role in Mangalore');
+  await expect(updatesDot).toHaveClass(/is-hidden/);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(openButton).toBeFocused();
+
+  await openButton.click();
+  await dialog.getByRole('button', { name: 'Close updates' }).click();
+  await expect(dialog).not.toBeVisible();
+});
