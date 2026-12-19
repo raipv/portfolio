@@ -31,8 +31,15 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run smoke tests
-        run: npm test
+      - name: Run smoke tests on PRs and full suite otherwise
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            npm test -- tests/smoke.spec.js
+          else
+            npm test
+          fi
       - name: Notify Slack
         if: always()
         continue-on-error: true
@@ -71,7 +78,7 @@ jobs:
             status_icon="✅"
           fi
 
-          message="${status_icon} Playwright E2E smoke: ${JOB_STATUS} | passed: ${pass_count} | failed: ${fail_count} | flaky: ${flaky_count} | skipped: ${skipped_count} | target: ${TEST_TARGET} | branch: ${BRANCH_NAME} | ${RUN_URL}"
+          message="${status_icon} Playwright E2E: ${JOB_STATUS} | passed: ${pass_count} | failed: ${fail_count} | flaky: ${flaky_count} | skipped: ${skipped_count} | target: ${TEST_TARGET} | branch: ${BRANCH_NAME} | ${RUN_URL}"
           payload="$(jq -n --arg text "$message" '{text: $text}')"
           curl --fail-with-body --silent --show-error \
             -H 'Content-Type: application/json' \
