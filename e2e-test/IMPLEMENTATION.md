@@ -102,20 +102,22 @@ change production data.
 
 The `Portfolio E2E smoke tests` workflow:
 
-1. Starts for a pull request whose base branch is `prd`, or when manually
-   dispatched from the GitHub Actions tab.
+1. Starts for a pull request whose base branch is `prd`, manual dispatch, or
+   the daily schedule.
 2. Checks out the pull request's code and uses Node.js 20.
 3. Runs `npm ci` inside `e2e-test` using its lockfile.
 4. Installs Chromium and the Linux packages needed by Chromium.
-5. Runs `npm test`; Playwright starts the local static server and executes the
-   smoke and detailed regression specs headlessly.
+5. Runs only `tests/smoke.spec.js` for pull requests. Scheduled and manual runs
+   execute both the smoke and detailed regression specs. Playwright starts the
+   local static server except for scheduled production checks.
 6. Always runs the Slack notification step. If `SLACK_WEBHOOK_URL` is
    configured, it posts the job result, pass/fail/flaky/skipped counts, branch,
    target, and Actions run link; if the secret is missing, it logs a skip
    message and leaves the test result unchanged.
-7. Runs daily at 7:00 AM India Standard Time (01:30 UTC). Scheduled runs set
-   `BASE_URL` to the live GitHub Pages site, while PR and manual runs test the
-   checked-out repository content using the local server.
+7. Runs daily at 7:00 AM India Standard Time (01:30 UTC). Scheduled runs
+   execute both specs against the live GitHub Pages site. PR runs execute only
+   the smoke spec against the checked-out code; manual runs execute both specs
+   against the selected branch.
 
 ### Configure the Slack notification
 

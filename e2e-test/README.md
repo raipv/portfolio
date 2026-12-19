@@ -23,9 +23,10 @@ The test config starts a local static server automatically. To test an already
 running or deployed site instead, set `BASE_URL` to its root URL; the config
 will not start its own server in that case.
 
-The GitHub Actions workflow runs this suite on pull requests targeting `prd`.
-When the `SLACK_WEBHOOK_URL` repository Actions secret is configured, each
-workflow run also posts its status and run link to the Slack channel associated
-with that incoming webhook, including pass/fail/flaky/skipped test counts. A
-daily scheduled run checks the live production site at 7:00 AM India Standard
-Time (UTC 01:30).
+The GitHub Actions workflow runs only `smoke.spec.js` on pull requests targeting
+`prd`. The daily scheduled run executes both the smoke and regression specs
+against the live production site at 7:00 AM India Standard Time (UTC 01:30).
+Manual runs execute both specs against the selected branch. When the
+`SLACK_WEBHOOK_URL` repository Actions secret is configured, each workflow run
+posts its status and pass/fail/flaky/skipped counts to the Slack channel
+associated with that webhook.
