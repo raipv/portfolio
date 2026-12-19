@@ -25,4 +25,6 @@ will not start its own server in that case.
 The GitHub Actions workflow runs this suite on pull requests targeting `prd`.
 When the `SLACK_WEBHOOK_URL` repository Actions secret is configured, each
 workflow run also posts its status and run link to the Slack channel associated
-with that incoming webhook.
+with that incoming webhook, including pass/fail/flaky/skipped test counts. A
+daily scheduled run checks the live production site at 7:00 AM India Standard
+Time (UTC 01:30).

@@ -9,17 +9,17 @@ site unless `BASE_URL` is explicitly set.
 
 ## Files and responsibilities
 
-| File                              | Purpose                                                                                                                             |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json`                    | Root-level `npm run test:e2e` shortcut.                                                                                             |
-| `.gitignore`                      | Excludes generated Playwright `test-results` and `playwright-report` output.                                                        |
-| `e2e-test/package.json`           | Isolated test package, with `test` and `test:headed` scripts and the `@playwright/test` and `http-server` development dependencies. |
-| `e2e-test/package-lock.json`      | Pins the full E2E dependency tree so local and GitHub Actions installs are repeatable with `npm ci`.                                |
-| `e2e-test/playwright.config.js`   | Configures Chromium, base URL, traces on failure, test parallelism/retries, and the temporary local web server.                     |
-| `e2e-test/tests/smoke.spec.js`    | Contains the five user-facing smoke checks listed below.                                                                            |
-| `e2e-test/README.md`              | Short installation and run instructions.                                                                                            |
-| `.github/workflows/e2e-smoke.yml` | Runs the suite in GitHub Actions for pull requests targeting `prd`, or on manual dispatch, then optionally notifies Slack.          |
-| `.github/workflows/static.yml`    | Existing GitHub Pages deployment workflow; it deploys on pushes to `prd`. It is separate from the smoke test workflow.              |
+| File                              | Purpose                                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `package.json`                    | Root-level `npm run test:e2e` shortcut.                                                                                              |
+| `.gitignore`                      | Excludes generated Playwright `test-results` and `playwright-report` output.                                                         |
+| `e2e-test/package.json`           | Isolated test package, with `test` and `test:headed` scripts and the `@playwright/test` and `http-server` development dependencies.  |
+| `e2e-test/package-lock.json`      | Pins the full E2E dependency tree so local and GitHub Actions installs are repeatable with `npm ci`.                                 |
+| `e2e-test/playwright.config.js`   | Configures Chromium, base URL, traces on failure, JSON/list reporters, test parallelism/retries, and the temporary local web server. |
+| `e2e-test/tests/smoke.spec.js`    | Contains the five user-facing smoke checks listed below.                                                                             |
+| `e2e-test/README.md`              | Short installation and run instructions.                                                                                             |
+| `.github/workflows/e2e-smoke.yml` | Runs the suite for PRs targeting `prd`, manual dispatch, and a daily production check; optionally notifies Slack.                    |
+| `.github/workflows/static.yml`    | Existing GitHub Pages deployment workflow; it deploys on pushes to `prd`. It is separate from the smoke test workflow.               |
 
 ## What the five tests cover
 
@@ -97,9 +97,12 @@ The `Portfolio E2E smoke tests` workflow:
 5. Runs `npm test`; Playwright starts the local static server and executes all
    five tests headlessly.
 6. Always runs the Slack notification step. If `SLACK_WEBHOOK_URL` is
-   configured, it posts the job result, branch, and Actions run link; if the
-   secret is missing, it logs a skip message and leaves the test result
-   unchanged.
+   configured, it posts the job result, pass/fail/flaky/skipped counts, branch,
+   target, and Actions run link; if the secret is missing, it logs a skip
+   message and leaves the test result unchanged.
+7. Runs daily at 7:00 AM India Standard Time (01:30 UTC). Scheduled runs set
+   `BASE_URL` to the live GitHub Pages site, while PR and manual runs test the
+   checked-out repository content using the local server.
 
 ### Configure the Slack notification
 
