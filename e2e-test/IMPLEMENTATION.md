@@ -18,7 +18,7 @@ site unless `BASE_URL` is explicitly set.
 | `e2e-test/playwright.config.js`   | Configures Chromium, base URL, traces on failure, test parallelism/retries, and the temporary local web server.                     |
 | `e2e-test/tests/smoke.spec.js`    | Contains the five user-facing smoke checks listed below.                                                                            |
 | `e2e-test/README.md`              | Short installation and run instructions.                                                                                            |
-| `.github/workflows/e2e-smoke.yml` | Runs the suite in GitHub Actions for pull requests targeting `prd`, or on manual dispatch.                                          |
+| `.github/workflows/e2e-smoke.yml` | Runs the suite in GitHub Actions for pull requests targeting `prd`, or on manual dispatch, then optionally notifies Slack.          |
 | `.github/workflows/static.yml`    | Existing GitHub Pages deployment workflow; it deploys on pushes to `prd`. It is separate from the smoke test workflow.              |
 
 ## What the five tests cover
@@ -96,6 +96,25 @@ The `Portfolio E2E smoke tests` workflow:
 4. Installs Chromium and the Linux packages needed by Chromium.
 5. Runs `npm test`; Playwright starts the local static server and executes all
    five tests headlessly.
+6. Always runs the Slack notification step. If `SLACK_WEBHOOK_URL` is
+   configured, it posts the job result, branch, and Actions run link; if the
+   secret is missing, it logs a skip message and leaves the test result
+   unchanged.
+
+### Configure the Slack notification
+
+The Slack channel URL is not an Incoming Webhook URL. Create or enable an
+Incoming Webhook in Slack and authorize it for the `#e2e` channel. In the
+GitHub repository, add the generated webhook URL as an Actions repository
+secret named `SLACK_WEBHOOK_URL` under **Settings → Secrets and variables →
+Actions**. Do not put the webhook URL in the workflow, documentation, or source
+control.
+
+The workflow sends a short text message with the job status, branch, and a link
+to its Actions run. The webhook chooses the destination channel. No channel ID
+or Slack credential is stored in the repository. Pull requests from forks do
+not receive repository secrets, so Slack notification will be skipped for
+those runs.
 
 This workflow only reports test results; it does not publish to GitHub Pages.
 The separate Pages workflow deploys when code is pushed to `prd`. A passing

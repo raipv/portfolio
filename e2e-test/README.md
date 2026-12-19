@@ -23,3 +23,6 @@ running or deployed site instead, set `BASE_URL` to its root URL; the config
 will not start its own server in that case.
 
 The GitHub Actions workflow runs this suite on pull requests targeting `prd`.
+When the `SLACK_WEBHOOK_URL` repository Actions secret is configured, each
+workflow run also posts its status and run link to the Slack channel associated
+with that incoming webhook.
