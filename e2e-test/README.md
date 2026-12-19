@@ -1,7 +1,8 @@
-# Portfolio smoke tests
+# Portfolio E2E tests
 
-These Playwright checks cover the portfolio's key navigation, profile image and
-CV, theme toggle, Updates dialog, and a narrow mobile layout.
+The Playwright smoke and regression specs cover navigation, profile image and
+CV, contact links, theme behavior, the Updates dialog, and a narrow mobile
+layout.
 
 ## Run locally
 
