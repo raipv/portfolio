@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: ['prd']
   workflow_dispatch:
+  schedule:
+    - cron: '30 1 * * *'
 
 permissions:
   contents: read
@@ -14,6 +16,8 @@ jobs:
     defaults:
       run:
         working-directory: e2e-test
+    env:
+      BASE_URL: ${{ github.event_name == 'schedule' && 'https://raipv.github.io/portfolio/' || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,6 +40,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           JOB_STATUS: ${{ job.status }}
           BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          TEST_TARGET: ${{ github.event_name == 'schedule' && 'live production' || 'PR/source code' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
@@ -43,7 +48,30 @@ jobs:
             exit 0
           fi
 
-          message="Playwright E2E smoke: ${JOB_STATUS} | branch: ${BRANCH_NAME} | ${RUN_URL}"
+          pass_count="unavailable"
+          fail_count="unavailable"
+          flaky_count="unavailable"
+          skipped_count="unavailable"
+          if [ -f test-results/results.json ] && jq -e '
+            (.stats.expected | type == "number") and
+            (.stats.unexpected | type == "number") and
+            (.stats.flaky | type == "number") and
+            (.stats.skipped | type == "number")
+          ' test-results/results.json > /dev/null; then
+            counts="$(jq -r '[.stats.expected, .stats.unexpected, .stats.flaky, .stats.skipped] | @tsv' test-results/results.json)"
+            read -r pass_count fail_count flaky_count skipped_count <<< "$counts"
+          fi
+
+          status_icon="❌"
+          if [ "$JOB_STATUS" = "success" ] &&
+            [ "$pass_count" != "unavailable" ] &&
+            [ "$pass_count" -gt 0 ] &&
+            [ "$fail_count" = "0" ] &&
+            [ "$skipped_count" = "0" ]; then
+            status_icon="✅"
+          fi
+
+          message="${status_icon} Playwright E2E smoke: ${JOB_STATUS} | passed: ${pass_count} | failed: ${fail_count} | flaky: ${flaky_count} | skipped: ${skipped_count} | target: ${TEST_TARGET} | branch: ${BRANCH_NAME} | ${RUN_URL}"
           payload="$(jq -n --arg text "$message" '{text: $text}')"
           curl --fail-with-body --silent --show-error \
             -H 'Content-Type: application/json' \
