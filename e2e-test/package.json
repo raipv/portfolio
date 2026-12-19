@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-e2e-smoke-tests",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
+  }
+}

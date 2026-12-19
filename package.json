@@ -8,6 +8,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:e2e": "npm --prefix e2e-test test",
     "prepare": "husky install"
   },
   "keywords": [
