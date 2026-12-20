@@ -91,7 +91,6 @@ test.describe('Mobile touch interactions', () => {
     await exploreLink.hover();
     await expect(exploreLink).toHaveCSS('background-color', yellow);
   });
-
   test('Verify that the Download CV button returns to its original color after touch on mobile', async ({
     page,
   }) => {

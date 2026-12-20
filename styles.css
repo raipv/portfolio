@@ -299,7 +299,6 @@ body[data-theme='dark'] .button-primary {
     background: var(--coral);
     color: #1d312d;
   }
-
   .button-secondary:hover {
     border-color: var(--lime);
     background: var(--lime);
