@@ -290,12 +290,6 @@ button {
   color: var(--green);
 }
 
-.button-secondary:hover {
-  border-color: var(--lime);
-  background: var(--lime);
-  color: #1d312d;
-}
-
 body[data-theme='dark'] .button-primary {
   color: #18251f;
 }
@@ -303,6 +297,11 @@ body[data-theme='dark'] .button-primary {
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover {
     background: var(--coral);
+    color: #1d312d;
+  }
+  .button-secondary:hover {
+    border-color: var(--lime);
+    background: var(--lime);
     color: #1d312d;
   }
 }
