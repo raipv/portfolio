@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('homepage shows portfolio content and section navigation', async ({
@@ -29,7 +29,7 @@ test('profile image and CV are available', async ({ page, request }) => {
     )
     .toBeGreaterThan(0);
 
-  const cvResponse = await request.get('/Gururaj-Rai-CV.pdf');
+  const cvResponse = await request.get('./Gururaj-Rai-CV.pdf');
   expect(cvResponse.ok()).toBeTruthy();
   expect(cvResponse.headers()['content-type']).toContain('application/pdf');
 });
