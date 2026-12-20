@@ -300,9 +300,11 @@ body[data-theme='dark'] .button-primary {
   color: #18251f;
 }
 
-.button-primary:hover {
-  background: var(--coral);
-  color: #1d312d;
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {
+    background: var(--coral);
+    color: #1d312d;
+  }
 }
 
 .text-link {
