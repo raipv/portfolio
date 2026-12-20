@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
-test('primary navigation and contact actions remain connected', async ({
+test('Verify that primary navigation and contact links reach their correct destinations', async ({
   page,
 }) => {
   const sections = [
@@ -44,7 +44,7 @@ test('primary navigation and contact actions remain connected', async ({
   );
 });
 
-test('theme toggle keeps visual and accessible state in sync after reload', async ({
+test('Verify that theme changes update visual, accessible, and browser theme-color states across reloads', async ({
   page,
 }) => {
   await page.evaluate(() => localStorage.setItem('theme', 'light'));
@@ -74,7 +74,7 @@ test('theme toggle keeps visual and accessible state in sync after reload', asyn
   await expect(body).toHaveAttribute('data-theme', 'light');
 });
 
-test('Updates dialog presents the current update and supports keyboard and button close', async ({
+test('Verify that the Updates dialog shows the current update and closes with Escape or its button', async ({
   page,
 }) => {
   const openButton = page.getByRole('button', { name: 'Updates' });
@@ -96,4 +96,46 @@ test('Updates dialog presents the current update and supports keyboard and butto
   await openButton.click();
   await dialog.getByRole('button', { name: 'Close updates' }).click();
   await expect(dialog).not.toBeVisible();
+});
+
+test('Verify that clicking the Updates dialog backdrop closes it', async ({
+  page,
+}) => {
+  const dialog = page.getByRole('dialog', { name: 'Updates' });
+
+  await page.getByRole('button', { name: 'Updates' }).click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(2, 2);
+  await expect(dialog).not.toBeVisible();
+});
+
+test('Verify that the Updates dialog shows an empty message when no updates are published', async ({
+  page,
+}) => {
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') {
+      await route.continue();
+      return;
+    }
+
+    const response = await route.fetch();
+    const html = await response.text();
+    await route.fulfill({
+      response,
+      body: html.replace(
+        /<ul class="updates-list" id="updatesList">[\s\S]*?<\/ul>/,
+        '<ul class="updates-list" id="updatesList"></ul>'
+      ),
+    });
+  });
+  await page.goto('./?empty-updates');
+
+  const updatesDot = page.locator('#updatesDot');
+  const dialog = page.getByRole('dialog', { name: 'Updates' });
+  await expect(page.locator('#updatesList .update-item')).toHaveCount(0);
+  await expect(updatesDot).toHaveClass(/is-hidden/);
+  await page.getByRole('button', { name: 'Updates' }).click();
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('#updatesList')).toBeHidden();
+  await expect(page.locator('#updatesEmpty')).toBeVisible();
 });

@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
-test('homepage shows portfolio content and section navigation', async ({
+test('Verify that the homepage displays portfolio content and section navigation', async ({
   page,
 }) => {
   await expect(page).toHaveTitle(/Gururaj Rai/);
@@ -19,9 +19,15 @@ test('homepage shows portfolio content and section navigation', async ({
   await expect(page.locator('#skills')).toBeAttached();
   await expect(page.locator('#projects')).toBeAttached();
   await expect(page.locator('#contact')).toBeAttached();
+  await expect(page.locator('#year')).toHaveText(
+    String(new Date().getFullYear())
+  );
 });
 
-test('profile image and CV are available', async ({ page, request }) => {
+test('Verify that the profile image loads and the CV is available as a PDF', async ({
+  page,
+  request,
+}) => {
   await expect(page.locator('#profileImage')).toBeVisible();
   await expect
     .poll(() =>
@@ -34,7 +40,7 @@ test('profile image and CV are available', async ({ page, request }) => {
   expect(cvResponse.headers()['content-type']).toContain('application/pdf');
 });
 
-test('theme toggle switches theme and keeps the selected theme after reload', async ({
+test('Verify that the theme toggle changes the theme and preserves it after reload', async ({
   page,
 }) => {
   await page.evaluate(() => localStorage.removeItem('theme'));
@@ -49,7 +55,29 @@ test('theme toggle switches theme and keeps the selected theme after reload', as
   await expect(page.locator('body')).toHaveAttribute('data-theme', nextTheme);
 });
 
-test('Updates dialog opens and closes', async ({ page }) => {
+test('Verify that the theme follows system preference until the visitor chooses a theme', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.evaluate(() => localStorage.removeItem('theme'));
+  await page.reload();
+
+  const body = page.locator('body');
+  const toggle = page.locator('#themeToggle');
+  await expect(body).toHaveAttribute('data-theme', 'dark');
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(body).toHaveAttribute('data-theme', 'light');
+
+  await toggle.click();
+  await expect(body).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(body).toHaveAttribute('data-theme', 'dark');
+});
+
+test('Verify that the Updates dialog displays the latest update and closes with its button', async ({
+  page,
+}) => {
   const dialog = page.getByRole('dialog', { name: 'Updates' });
 
   await page.getByRole('button', { name: 'Updates' }).click();
@@ -60,14 +88,38 @@ test('Updates dialog opens and closes', async ({ page }) => {
   await expect(dialog).not.toBeVisible();
 });
 
-test('mobile layout has no horizontal overflow', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
+test('Verify that the keyboard skip link moves focus to the main content', async ({
+  page,
+}) => {
+  const skipLink = page.getByRole('link', { name: 'Skip to content' });
 
-  const hasHorizontalOverflow = await page.evaluate(
-    () =>
-      document.documentElement.scrollWidth >
-      document.documentElement.clientWidth
-  );
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+});
 
-  expect(hasHorizontalOverflow).toBe(false);
+test('Verify that scrolling makes deferred page sections visible', async ({
+  page,
+}) => {
+  const aboutCopy = page.locator('.about-copy.reveal');
+
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await expect(aboutCopy).toHaveClass(/is-visible/);
+});
+
+test('Verify that the page has no horizontal overflow at mobile, tablet, and desktop widths', async ({
+  page,
+}) => {
+  for (const width of [320, 360, 375, 640, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+    );
+
+    expect(hasHorizontalOverflow, `viewport width ${width}`).toBe(false);
+  }
 });
