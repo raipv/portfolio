@@ -65,6 +65,34 @@ test('Verify that the profile portrait is brighter, circular, and smaller across
   }
 });
 
+test.describe('Mobile touch interactions', () => {
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 393, height: 873 },
+  });
+
+  test('Verify that the Explore my work button stays yellow after touch on mobile', async ({
+    page,
+  }) => {
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.reload();
+
+    const exploreLink = page.getByRole('link', { name: /Explore my work/ });
+    const yellow = 'rgb(216, 241, 109)';
+
+    expect(
+      await page.evaluate(() => window.matchMedia('(hover: none)').matches)
+    ).toBe(true);
+    await expect(exploreLink).toHaveCSS('background-color', yellow);
+    await exploreLink.tap();
+    await expect(page).toHaveURL(/#projects$/);
+    await expect(exploreLink).toHaveCSS('background-color', yellow);
+    await exploreLink.hover();
+    await expect(exploreLink).toHaveCSS('background-color', yellow);
+  });
+});
+
 test('Verify that the theme toggle changes the theme and preserves it after reload', async ({
   page,
 }) => {
