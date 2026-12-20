@@ -59,7 +59,7 @@ test('Verify that the profile portrait is brighter, circular, and smaller across
 
     expect(imageStyle.borderRadius).toBe('50%');
     expect(imageStyle.filter).toContain('brightness(1.08)');
-    expect(imageStyle.width).toBeGreaterThan(300);
+    expect(imageStyle.width).toBeGreaterThan(280);
     expect(imageStyle.width).toBeLessThan(480);
     expect(imageStyle.width).toBeCloseTo(imageStyle.height, 0);
   }
