@@ -91,6 +91,51 @@ test.describe('Mobile touch interactions', () => {
     await exploreLink.hover();
     await expect(exploreLink).toHaveCSS('background-color', yellow);
   });
+
+  test('Verify that the Download CV button returns to its original color after touch on mobile', async ({
+    page,
+  }) => {
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.reload();
+
+    const cvLink = page.getByRole('link', { name: /Download CV/ });
+    const originalColors = await cvLink.evaluate((link) => {
+      const style = getComputedStyle(link);
+      return {
+        backgroundColor: style.backgroundColor,
+        borderColor: style.borderTopColor,
+        color: style.color,
+      };
+    });
+
+    expect(
+      await page.evaluate(() => window.matchMedia('(hover: none)').matches)
+    ).toBe(true);
+    const downloadPromise = page.waitForEvent('download');
+    await cvLink.tap();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('Gururaj-Rai-CV.pdf');
+
+    await expect(cvLink).toHaveCSS(
+      'background-color',
+      originalColors.backgroundColor
+    );
+    await expect(cvLink).toHaveCSS(
+      'border-top-color',
+      originalColors.borderColor
+    );
+    await expect(cvLink).toHaveCSS('color', originalColors.color);
+    await cvLink.hover();
+    await expect(cvLink).toHaveCSS(
+      'background-color',
+      originalColors.backgroundColor
+    );
+    await expect(cvLink).toHaveCSS(
+      'border-top-color',
+      originalColors.borderColor
+    );
+    await expect(cvLink).toHaveCSS('color', originalColors.color);
+  });
 });
 
 test('Verify that the theme toggle changes the theme and preserves it after reload', async ({
