@@ -336,8 +336,10 @@ body[data-theme='dark'] .button-primary {
 
 .portrait-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 0.86;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
   background: var(--lime);
 }
 
@@ -349,6 +351,7 @@ body[data-theme='dark'] .button-primary {
   bottom: -18px;
   left: 18px;
   border: 1px solid var(--green);
+  border-radius: 50%;
   content: '';
 }
 
@@ -356,24 +359,28 @@ body[data-theme='dark'] .button-primary {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: saturate(0.82);
+  filter: brightness(1.08) saturate(0.82);
 }
 
 .portrait-index {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: 50%;
+  bottom: 12px;
+  transform: translateX(50%);
   padding: 9px 13px;
+  border-radius: 999px;
   background: var(--lime);
   color: #1d312d;
   font-size: 9px;
+  white-space: nowrap;
 }
 
 .focus-panel {
   position: relative;
-  width: calc(100% - 22px);
+  width: min(calc(100% - 22px), 400px);
   margin: -1px 0 0 22px;
   padding: 16px 19px 12px;
   background: var(--surface);
@@ -971,10 +978,6 @@ body[data-theme='dark'] .site-footer {
     width: min(100% - 13px, 410px);
     justify-self: center;
     padding-right: 13px;
-  }
-
-  .portrait-frame {
-    aspect-ratio: 0.95;
   }
 
   .visual-stamp {

@@ -40,6 +40,31 @@ test('Verify that the profile image loads and the CV is available as a PDF', asy
   expect(cvResponse.headers()['content-type']).toContain('application/pdf');
 });
 
+test('Verify that the profile portrait is brighter, circular, and smaller across screen sizes', async ({
+  page,
+}) => {
+  const profileImage = page.locator('#profileImage');
+
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 375, height: 812 },
+  ]) {
+    await page.setViewportSize(viewport);
+
+    const imageStyle = await profileImage.evaluate((image) => {
+      const { borderRadius, filter } = getComputedStyle(image);
+      const { width, height } = image.getBoundingClientRect();
+      return { borderRadius, filter, width, height };
+    });
+
+    expect(imageStyle.borderRadius).toBe('50%');
+    expect(imageStyle.filter).toContain('brightness(1.08)');
+    expect(imageStyle.width).toBeGreaterThan(300);
+    expect(imageStyle.width).toBeLessThan(480);
+    expect(imageStyle.width).toBeCloseTo(imageStyle.height, 0);
+  }
+});
+
 test('Verify that the theme toggle changes the theme and preserves it after reload', async ({
   page,
 }) => {
