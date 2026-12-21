@@ -65,6 +65,18 @@ test('Verify that the profile portrait is brighter, circular, and smaller across
   }
 });
 
+test('Verify that decorative lines and the extra portrait ring are removed', async ({
+  page,
+}) => {
+  await expect(page.locator('.hero')).toHaveCSS('background-image', 'none');
+  await expect(page.locator('.portrait-frame')).toBeVisible();
+
+  const ringContent = await page
+    .locator('.portrait-frame')
+    .evaluate((frame) => getComputedStyle(frame, '::before').content);
+  expect(ringContent).toBe('none');
+});
+
 test.describe('Mobile touch interactions', () => {
   test.use({
     hasTouch: true,
