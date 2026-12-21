@@ -62,6 +62,182 @@
     });
   }
 
+  // ----- Contact form and optional, consent-based analytics -----
+  const backend = window.PORTFOLIO_BACKEND || {};
+  const supabaseUrl =
+    typeof backend.supabaseUrl === 'string'
+      ? backend.supabaseUrl.replace(/\/+$/, '')
+      : '';
+  const supabasePublishableKey =
+    typeof backend.supabasePublishableKey === 'string'
+      ? backend.supabasePublishableKey
+      : '';
+  const backendConfigured =
+    backend.enabled === true &&
+    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) &&
+    /^sb_publishable_[A-Za-z0-9_-]+$/.test(supabasePublishableKey);
+  const contactForm = document.getElementById('contactForm');
+  const contactFormStatus = document.getElementById('contactFormStatus');
+  const contactSubmit = contactForm
+    ? contactForm.querySelector('button[type="submit"]')
+    : null;
+
+  if (contactSubmit && !backendConfigured) {
+    contactSubmit.disabled = true;
+    if (contactFormStatus) {
+      contactFormStatus.textContent =
+        'The message form is being set up. Please use the email link above for now.';
+    }
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!backendConfigured || !contactFormStatus || !contactSubmit) {
+        return;
+      }
+
+      const formData = new FormData(contactForm);
+      if (formData.get('website')) {
+        contactFormStatus.textContent =
+          'Thanks for your message. I will get back to you soon.';
+        contactForm.reset();
+        return;
+      }
+
+      const formControls = contactForm.querySelectorAll(
+        'input, textarea, button'
+      );
+      formControls.forEach((control) => {
+        control.disabled = true;
+      });
+      contactFormStatus.textContent = 'Sending your message…';
+
+      try {
+        const response = await fetch(
+          `${supabaseUrl}/functions/v1/submit-contact`,
+          {
+            method: 'POST',
+            headers: {
+              apikey: supabasePublishableKey,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              name: formData.get('name'),
+              email: formData.get('email'),
+              message: formData.get('message'),
+              website: formData.get('website'),
+            }),
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Contact submission failed (${response.status}).`);
+        }
+
+        contactForm.reset();
+        contactFormStatus.textContent =
+          'Thanks for your message. I will get back to you soon.';
+      } catch (error) {
+        contactFormStatus.textContent =
+          'Sorry, your message could not be sent. Please try again or email me directly.';
+      } finally {
+        formControls.forEach((control) => {
+          control.disabled = false;
+        });
+      }
+    });
+  }
+
+  const analyticsConsent = document.getElementById('analyticsConsent');
+  const analyticsAllow = document.getElementById('analyticsAllow');
+  const analyticsDecline = document.getElementById('analyticsDecline');
+  const privacySettings = document.getElementById('privacySettings');
+  const analyticsConsentKey = 'portfolio-analytics-consent';
+
+  function getAnalyticsConsent() {
+    try {
+      return localStorage.getItem(analyticsConsentKey);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function setAnalyticsConsent(value) {
+    try {
+      localStorage.setItem(analyticsConsentKey, value);
+    } catch (error) {
+      // Remember the choice for this page even if storage is unavailable.
+    }
+  }
+
+  async function recordPageView() {
+    try {
+      const response = await fetch(`${supabaseUrl}/functions/v1/track-visit`, {
+        method: 'POST',
+        headers: {
+          apikey: supabasePublishableKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          pagePath: window.location.pathname,
+        }),
+        keepalive: true,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Analytics request failed (${response.status}).`);
+      }
+    } catch (error) {
+      window.console.warn(
+        'Portfolio analytics could not record this visit.',
+        error
+      );
+    }
+  }
+
+  function applyAnalyticsChoice(choice) {
+    setAnalyticsConsent(choice);
+    if (analyticsConsent) {
+      analyticsConsent.hidden = true;
+    }
+    if (privacySettings) {
+      privacySettings.hidden = false;
+    }
+    if (choice === 'yes') {
+      recordPageView();
+    }
+  }
+
+  if (backendConfigured && analyticsConsent) {
+    const savedConsent = getAnalyticsConsent();
+    analyticsConsent.hidden = savedConsent === 'yes' || savedConsent === 'no';
+    if (privacySettings) {
+      privacySettings.hidden = false;
+    }
+    if (savedConsent === 'yes') {
+      recordPageView();
+    }
+    if (analyticsAllow) {
+      analyticsAllow.addEventListener('click', () => {
+        applyAnalyticsChoice('yes');
+      });
+    }
+    if (analyticsDecline) {
+      analyticsDecline.addEventListener('click', () => {
+        applyAnalyticsChoice('no');
+      });
+    }
+    if (privacySettings) {
+      privacySettings.addEventListener('click', () => {
+        if (analyticsConsent) {
+          analyticsConsent.hidden = false;
+        }
+      });
+    }
+  }
+
   // Follow system changes only if the visitor has not picked a theme
   systemDark.addEventListener('change', (event) => {
     if (!getSavedTheme()) {

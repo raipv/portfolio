@@ -32,8 +32,9 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=8" />
-    <script src="script.js?v=4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=9" />
+    <script src="backend-config.js?v=2" defer></script>
+    <script src="script.js?v=5" defer></script>
 
     <script type="application/ld+json">
       {
@@ -430,6 +431,83 @@
               href="mailto:gururajraipv98@gmail.com"
               >gururajraipv98@gmail.com <span aria-hidden="true">↗</span></a
             >
+            <form class="contact-form" id="contactForm">
+              <p class="contact-form-intro">
+                Or send me a message using the form below.
+              </p>
+              <div class="form-field">
+                <label for="contactName">Name</label>
+                <input
+                  id="contactName"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="contactEmail">Email</label>
+                <input
+                  id="contactEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="contactMessage">Message</label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="5"
+                  maxlength="5000"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-field form-honeypot" aria-hidden="true">
+                <label for="contactWebsite">Leave this field empty</label>
+                <input
+                  id="contactWebsite"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+              <label class="form-consent">
+                <input
+                  id="contactConsent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                />
+                <span>
+                  I agree that my name, email, and message will be stored so
+                  Gururaj can respond to my enquiry.
+                </span>
+              </label>
+              <button
+                class="button button-primary contact-submit"
+                type="submit"
+              >
+                Send message <span aria-hidden="true">↗</span>
+              </button>
+              <p
+                class="form-status"
+                id="contactFormStatus"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="contact-form-note">
+                Prefer email?
+                <a href="mailto:gururajraipv98@gmail.com"
+                  >gururajraipv98@gmail.com</a
+                >
+              </p>
+            </form>
             <div class="contact-links">
               <a
                 id="githubLink"
@@ -466,8 +544,35 @@
         >
         <span>BUILT WITH CURIOSITY &amp; CARE</span>
         <a href="#top">BACK TO TOP ↑</a>
+        <button
+          class="privacy-settings"
+          id="privacySettings"
+          type="button"
+          hidden
+        >
+          Privacy settings
+        </button>
       </div>
     </footer>
+    <aside
+      class="analytics-consent"
+      id="analyticsConsent"
+      aria-label="Analytics preferences"
+      hidden
+    >
+      <div>
+        <strong>Help me understand portfolio visits?</strong>
+        <p>
+          If you allow it, this site records the page visited and visit time.
+          Your name, email, and message are never used as analytics data; IP
+          addresses are not saved in the analytics records.
+        </p>
+      </div>
+      <div class="consent-actions">
+        <button id="analyticsDecline" type="button">No thanks</button>
+        <button id="analyticsAllow" type="button">Allow analytics</button>
+      </div>
+    </aside>
     <!--
       UPDATES POPUP
       - Each update is one <li class="update-item"> block below.
