@@ -2,6 +2,13 @@
 const { test, expect } = require('@playwright/test');
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.PORTFOLIO_BACKEND = {
+      supabaseUrl: 'https://test-project.supabase.co',
+      supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+      enabled: false,
+    };
+  });
   await page.goto('./');
 });
 
@@ -42,6 +49,184 @@ test('Verify that primary navigation and contact links reach their correct desti
     'href',
     'https://www.linkedin.com/in/raipv/'
   );
+});
+
+test('Verify that the contact form stays unavailable until a backend is configured', async ({
+  page,
+}) => {
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Email' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Message' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /Send message/ })
+  ).toBeDisabled();
+  await expect(page.locator('#contactFormStatus')).toContainText(
+    'being set up'
+  );
+});
+
+test('Verify that the contact form requires the visitor consent checkbox', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.PORTFOLIO_BACKEND = {
+      supabaseUrl: 'https://test-project.supabase.co',
+      supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+      enabled: true,
+    };
+  });
+  let submissions = 0;
+  await page.route(
+    'https://test-project.supabase.co/functions/v1/submit-contact',
+    async (route) => {
+      submissions += 1;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    }
+  );
+  await page.reload();
+
+  await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
+  await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
+  await page.getByRole('textbox', { name: 'Message' }).fill('Hello there.');
+  await page.getByRole('button', { name: /Send message/ }).click();
+
+  expect(submissions).toBe(0);
+  await expect(page.locator('#contactConsent')).not.toBeChecked();
+});
+
+test('Verify that a contact submission is sent and success is announced', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.PORTFOLIO_BACKEND = {
+      supabaseUrl: 'https://test-project.supabase.co',
+      supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+      enabled: true,
+    };
+  });
+  await page.route(
+    'https://test-project.supabase.co/functions/v1/submit-contact',
+    async (route) => {
+      expect(route.request().headers().apikey).toBe(
+        'sb_publishable_test_key_for_e2e'
+      );
+      expect(route.request().headers().authorization).toBeUndefined();
+      expect(route.request().postDataJSON()).toEqual({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'I would like to discuss a role.',
+        website: '',
+      });
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    }
+  );
+  await page.reload();
+
+  await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
+  await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
+  await page
+    .getByRole('textbox', { name: 'Message' })
+    .fill('I would like to discuss a role.');
+  await page.getByLabel(/I agree that my name/).check();
+  await page.getByRole('button', { name: /Send message/ }).click();
+
+  await expect(page.locator('#contactFormStatus')).toContainText(
+    'Thanks for your message'
+  );
+  await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('');
+});
+
+test('Verify that a failed contact submission preserves entered values', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.PORTFOLIO_BACKEND = {
+      supabaseUrl: 'https://test-project.supabase.co',
+      supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+      enabled: true,
+    };
+  });
+  await page.route(
+    'https://test-project.supabase.co/functions/v1/submit-contact',
+    (route) =>
+      route.fulfill({
+        status: 502,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Unable to save this message.' }),
+      })
+  );
+  await page.reload();
+
+  await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
+  await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
+  await page
+    .getByRole('textbox', { name: 'Message' })
+    .fill('Please contact me.');
+  await page.getByLabel(/I agree that my name/).check();
+  await page.getByRole('button', { name: /Send message/ }).click();
+
+  await expect(page.locator('#contactFormStatus')).toContainText(
+    'could not be sent'
+  );
+  await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(
+    'Taylor Visitor'
+  );
+  await expect(page.getByRole('textbox', { name: 'Email' })).toHaveValue(
+    'taylor@example.com'
+  );
+  await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue(
+    'Please contact me.'
+  );
+});
+
+test('Verify that page views are recorded only after analytics consent', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.PORTFOLIO_BACKEND = {
+      supabaseUrl: 'https://test-project.supabase.co',
+      supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+      enabled: true,
+    };
+  });
+  await page.evaluate(() =>
+    localStorage.removeItem('portfolio-analytics-consent')
+  );
+  let recordedVisits = 0;
+  await page.route(
+    'https://test-project.supabase.co/functions/v1/track-visit',
+    async (route) => {
+      recordedVisits += 1;
+      expect(route.request().headers().apikey).toBe(
+        'sb_publishable_test_key_for_e2e'
+      );
+      expect(route.request().headers().authorization).toBeUndefined();
+      expect(route.request().postDataJSON()).toEqual({ pagePath: '/' });
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    }
+  );
+  await page.reload();
+
+  await expect(page.locator('#analyticsConsent')).toBeVisible();
+  expect(recordedVisits).toBe(0);
+  await page.getByRole('button', { name: 'Allow analytics' }).click();
+  await expect(page.locator('#analyticsConsent')).toBeHidden();
+  await expect.poll(() => recordedVisits).toBe(1);
+
+  await page.getByRole('button', { name: 'Privacy settings' }).click();
+  await expect(page.locator('#analyticsConsent')).toBeVisible();
 });
 
 test('Verify that theme changes update visual, accessible, and browser theme-color states across reloads', async ({
