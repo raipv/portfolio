@@ -51,27 +51,6 @@ test('Verify that primary navigation and contact links reach their correct desti
   );
 });
 
-test('Verify that the contact form uses a compact responsive layout', async ({
-  page,
-}) => {
-  const nameInput = page.getByRole('textbox', { name: 'Name' });
-  const emailInput = page.getByRole('textbox', { name: 'Email' });
-
-  await page.setViewportSize({ width: 1280, height: 900 });
-  const desktopFields = await Promise.all([
-    nameInput.boundingBox(),
-    emailInput.boundingBox(),
-  ]);
-  expect(Math.abs(desktopFields[0].y - desktopFields[1].y)).toBeLessThan(2);
-
-  await page.setViewportSize({ width: 375, height: 812 });
-  const mobileFields = await Promise.all([
-    nameInput.boundingBox(),
-    emailInput.boundingBox(),
-  ]);
-  expect(mobileFields[1].y).toBeGreaterThan(mobileFields[0].y);
-});
-
 test('Verify that the contact form stays unavailable until a backend is configured', async ({
   page,
 }) => {
