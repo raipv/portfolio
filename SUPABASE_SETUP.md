@@ -18,10 +18,16 @@ server-side functions used by the contact form and optional analytics.
    ```sh
    supabase db push
    supabase secrets set ALLOWED_ORIGINS=https://raipv.github.io,http://localhost:4173,http://127.0.0.1:4173
+   supabase secrets set SLACK_WEBHOOK_URL=YOUR_SLACK_INCOMING_WEBHOOK_URL
    ```
 
    Keep the allowed origins limited to the deployed site and any local
-   development origins you need.
+   development origins you need. Create an incoming webhook for the Slack
+   channel where contact notifications should appear. Set its URL as the
+   `SLACK_WEBHOOK_URL` secret; never add it to `backend-config.js` or other
+   browser code. Contact details are sent to that channel after they are saved.
+   If Slack is not configured or a notification fails, the submission remains
+   saved and the form still reports success.
 
 4. Deploy both functions:
 
@@ -70,6 +76,8 @@ choice using **Privacy settings** in the footer.
 The contact form requires explicit consent before submission. It includes
 server-side field validation and a honeypot; inspect the Supabase dashboard
 regularly and add stronger anti-spam controls before promoting the form widely.
+The consent notice also explains that submitted contact details are sent to the
+configured Slack channel.
 These functions are public endpoints because the static site has no user login.
 The CORS origin list controls browser access, not direct HTTP clients. Add a
 server-verified anti-spam control such as Turnstile or rate limiting before
