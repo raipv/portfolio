@@ -77,10 +77,55 @@
     /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) &&
     /^sb_publishable_[A-Za-z0-9_-]+$/.test(supabasePublishableKey);
   const contactForm = document.getElementById('contactForm');
+  const contactFormOpen = document.getElementById('contactFormOpen');
+  const contactDialog = document.getElementById('contactDialog');
+  const contactFormCancel = document.getElementById('contactFormCancel');
   const contactFormStatus = document.getElementById('contactFormStatus');
   const contactSubmit = contactForm
     ? contactForm.querySelector('button[type="submit"]')
     : null;
+
+  if (contactDialog && contactFormOpen) {
+    const contactName = document.getElementById('contactName');
+    const closeContactDialog = () => {
+      if (typeof contactDialog.close === 'function' && contactDialog.open) {
+        contactDialog.close();
+      } else {
+        contactDialog.removeAttribute('open');
+        contactFormOpen.setAttribute('aria-expanded', 'false');
+        contactFormOpen.focus();
+      }
+    };
+
+    contactFormOpen.addEventListener('click', () => {
+      if (!contactDialog.open) {
+        if (typeof contactDialog.showModal === 'function') {
+          contactDialog.showModal();
+        } else {
+          contactDialog.setAttribute('open', '');
+        }
+      }
+      contactFormOpen.setAttribute('aria-expanded', 'true');
+      if (contactName) {
+        contactName.focus();
+      }
+    });
+
+    if (contactFormCancel) {
+      contactFormCancel.addEventListener('click', closeContactDialog);
+    }
+
+    contactDialog.addEventListener('close', () => {
+      contactFormOpen.setAttribute('aria-expanded', 'false');
+      contactFormOpen.focus();
+    });
+
+    contactDialog.addEventListener('click', (event) => {
+      if (event.target === contactDialog) {
+        closeContactDialog();
+      }
+    });
+  }
 
   if (contactSubmit && !backendConfigured) {
     contactSubmit.disabled = true;

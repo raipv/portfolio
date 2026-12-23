@@ -738,11 +738,41 @@ body[data-theme='dark'] .contact-section {
   color: var(--lime);
 }
 
+.contact-dialog {
+  width: min(600px, calc(100% - 32px));
+  max-height: min(90vh, 760px);
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #76968a;
+  background: var(--green-dark);
+  color: #f2f5ef;
+  box-shadow: 0 16px 60px rgb(0 0 0 / 35%);
+}
+
+.contact-dialog::backdrop {
+  background: rgb(9 17 14 / 72%);
+}
+
+body[data-theme='dark'] .contact-dialog {
+  background: #0e1714;
+}
+
+.contact-dialog h2 {
+  margin: 0;
+  color: var(--lime);
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 600;
+}
+
 .contact-form {
   display: grid;
   width: min(100%, 520px);
   gap: 16px;
   margin-top: 30px;
+}
+
+.contact-dialog .contact-form {
+  width: 100%;
+  margin-top: 22px;
 }
 
 .contact-form-intro {
@@ -818,6 +848,31 @@ body[data-theme='dark'] .contact-section {
   opacity: 0.6;
 }
 
+.contact-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-form-cancel {
+  min-height: 50px;
+  padding: 0 19px;
+  border: 1px solid #76968a;
+  background: transparent;
+  color: #f2f5ef;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form-cancel:hover,
+.contact-form-cancel:focus-visible {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
 .form-status {
   min-height: 1.5em;
   margin: 0;
@@ -884,6 +939,16 @@ body[data-theme='dark'] .site-footer {
   gap: 20px;
   border-top: 1px solid rgb(242 245 239 / 18%);
   font-size: 9px;
+}
+
+.footer-contact-trigger {
+  min-height: 36px;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 0;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
 }
 
 .footer-inner a {
