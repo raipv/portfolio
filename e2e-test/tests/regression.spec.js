@@ -86,6 +86,41 @@ test('Verify that the contact form opens as a popup and stays unavailable until 
   await expect(openButton).toBeFocused();
 });
 
+test.describe('Mobile contact form', () => {
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 393, height: 873 },
+  });
+
+  test('Verify that tapping Send message opens an enabled contact form popup', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.PORTFOLIO_BACKEND = {
+        supabaseUrl: 'https://test-project.supabase.co',
+        supabasePublishableKey: 'sb_publishable_test_key_for_e2e',
+        enabled: true,
+      };
+    });
+    await page.reload();
+
+    await page.locator('#contactFormOpen').tap();
+
+    const dialog = page.getByRole('dialog', { name: 'Send a message' });
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Name' })).toBeEnabled();
+    await expect(page.getByRole('textbox', { name: 'Email' })).toBeEnabled();
+    await expect(page.getByRole('textbox', { name: 'Message' })).toBeEnabled();
+    await expect(
+      page.locator('#contactForm button[type="submit"]')
+    ).toBeEnabled();
+
+    await page.locator('#contactFormCancel').tap();
+    await expect(dialog).not.toBeVisible();
+  });
+});
+
 test('Verify that the contact form requires the visitor consent checkbox', async ({
   page,
 }) => {

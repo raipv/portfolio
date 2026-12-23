@@ -1311,7 +1311,8 @@ body[data-theme='dark'] .site-footer {
 
   .analytics-consent {
     right: 10px;
-    bottom: 10px;
+    top: 76px;
+    bottom: auto;
     width: calc(100% - 20px);
     align-items: flex-start;
     gap: 12px;
