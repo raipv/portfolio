@@ -4,6 +4,7 @@ import {
   isAllowedOrigin,
   jsonResponse,
 } from '../_shared/http.ts';
+import { sendSlackNotification } from '../_shared/slack.ts';
 
 Deno.serve(async (request: Request): Promise<Response> => {
   const origin = request.headers.get('origin') || '';
@@ -75,6 +76,22 @@ Deno.serve(async (request: Request): Promise<Response> => {
         error: 'Unable to save this message.',
       });
     }
+
+    const slackWebhookUrl = Deno.env.get('SLACK_WEBHOOK_URL');
+    if (!slackWebhookUrl) {
+      console.error(
+        'Slack notification is disabled because SLACK_WEBHOOK_URL is not configured.'
+      );
+    } else {
+      try {
+        await sendSlackNotification(slackWebhookUrl, { name, email, message });
+      } catch {
+        console.error(
+          'Slack notification failed; the contact submission was saved.'
+        );
+      }
+    }
+
     return jsonResponse(origin, 201, { ok: true });
   } catch (error) {
     console.error('Contact submission could not be saved.', error);
