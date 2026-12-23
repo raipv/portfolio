@@ -431,83 +431,6 @@
               href="mailto:gururajraipv98@gmail.com"
               >gururajraipv98@gmail.com <span aria-hidden="true">↗</span></a
             >
-            <form class="contact-form" id="contactForm">
-              <p class="contact-form-intro">
-                Or send me a message using the form below.
-              </p>
-              <div class="form-field">
-                <label for="contactName">Name</label>
-                <input
-                  id="contactName"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  maxlength="100"
-                  required
-                />
-              </div>
-              <div class="form-field">
-                <label for="contactEmail">Email</label>
-                <input
-                  id="contactEmail"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  maxlength="254"
-                  required
-                />
-              </div>
-              <div class="form-field">
-                <label for="contactMessage">Message</label>
-                <textarea
-                  id="contactMessage"
-                  name="message"
-                  rows="5"
-                  maxlength="5000"
-                  required
-                ></textarea>
-              </div>
-              <div class="form-field form-honeypot" aria-hidden="true">
-                <label for="contactWebsite">Leave this field empty</label>
-                <input
-                  id="contactWebsite"
-                  name="website"
-                  type="text"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
-              </div>
-              <label class="form-consent">
-                <input
-                  id="contactConsent"
-                  name="consent"
-                  type="checkbox"
-                  required
-                />
-                <span>
-                  I agree that my name, email, and message will be stored and
-                  sent to Slack so Gururaj can respond to my enquiry.
-                </span>
-              </label>
-              <button
-                class="button button-primary contact-submit"
-                type="submit"
-              >
-                Send message <span aria-hidden="true">↗</span>
-              </button>
-              <p
-                class="form-status"
-                id="contactFormStatus"
-                role="status"
-                aria-live="polite"
-              ></p>
-              <p class="contact-form-note">
-                Prefer email?
-                <a href="mailto:gururajraipv98@gmail.com"
-                  >gururajraipv98@gmail.com</a
-                >
-              </p>
-            </form>
             <div class="contact-links">
               <a
                 id="githubLink"
@@ -536,6 +459,90 @@
       </section>
     </main>
 
+    <dialog
+      class="contact-dialog"
+      id="contactDialog"
+      aria-labelledby="contactDialogTitle"
+    >
+      <h2 id="contactDialogTitle">Send a message</h2>
+      <form class="contact-form" id="contactForm">
+        <p class="contact-form-intro">
+          Send me a message using the form below.
+        </p>
+        <div class="form-field">
+          <label for="contactName">Name</label>
+          <input
+            id="contactName"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="100"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Email</label>
+          <input
+            id="contactEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="contactMessage">Message</label>
+          <textarea
+            id="contactMessage"
+            name="message"
+            rows="5"
+            maxlength="5000"
+            required
+          ></textarea>
+        </div>
+        <div class="form-field form-honeypot" aria-hidden="true">
+          <label for="contactWebsite">Leave this field empty</label>
+          <input
+            id="contactWebsite"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <label class="form-consent">
+          <input id="contactConsent" name="consent" type="checkbox" required />
+          <span>
+            I agree that my name, email, and message will be stored and sent to
+            Slack so Gururaj can respond to my enquiry.
+          </span>
+        </label>
+        <div class="contact-form-actions">
+          <button class="button button-primary contact-submit" type="submit">
+            Send message <span aria-hidden="true">↗</span>
+          </button>
+          <button
+            class="contact-form-cancel"
+            id="contactFormCancel"
+            type="button"
+          >
+            Cancel
+          </button>
+        </div>
+        <p
+          class="form-status"
+          id="contactFormStatus"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <p class="contact-form-note">
+          Prefer email?
+          <a href="mailto:gururajraipv98@gmail.com">gururajraipv98@gmail.com</a>
+        </p>
+      </form>
+    </dialog>
+
     <footer class="site-footer">
       <div class="page-shell footer-inner">
         <span
@@ -543,6 +550,15 @@
           <span id="footerName">Gururaj Rai</span></span
         >
         <span>BUILT WITH CURIOSITY &amp; CARE</span>
+        <button
+          class="button button-primary footer-contact-trigger"
+          id="contactFormOpen"
+          type="button"
+          aria-controls="contactDialog"
+          aria-expanded="false"
+        >
+          Send message <span aria-hidden="true">↗</span>
+        </button>
         <a href="#top">BACK TO TOP ↑</a>
         <button
           class="privacy-settings"

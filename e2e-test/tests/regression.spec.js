@@ -51,18 +51,39 @@ test('Verify that primary navigation and contact links reach their correct desti
   );
 });
 
-test('Verify that the contact form stays unavailable until a backend is configured', async ({
+test('Verify that the contact form opens as a popup and stays unavailable until a backend is configured', async ({
   page,
 }) => {
+  const dialog = page.getByRole('dialog', { name: 'Send a message' });
+  const openButton = page.locator('#contactFormOpen');
+
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator('#contactFormOpen')).toHaveAttribute(
+    'aria-expanded',
+    'false'
+  );
+  await openButton.click();
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('#contactFormOpen')).toHaveAttribute(
+    'aria-expanded',
+    'true'
+  );
+  await expect(page.locator('#contactName')).toBeFocused();
+  await expect(dialog).toBeInViewport();
   await expect(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Email' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Message' })).toBeVisible();
   await expect(
-    page.getByRole('button', { name: /Send message/ })
+    page.locator('#contactForm button[type="submit"]')
   ).toBeDisabled();
   await expect(page.locator('#contactFormStatus')).toContainText(
     'being set up'
   );
+
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(openButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(openButton).toBeFocused();
 });
 
 test('Verify that the contact form requires the visitor consent checkbox', async ({
@@ -89,10 +110,11 @@ test('Verify that the contact form requires the visitor consent checkbox', async
   );
   await page.reload();
 
+  await page.locator('#contactFormOpen').click();
   await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
   await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
   await page.getByRole('textbox', { name: 'Message' }).fill('Hello there.');
-  await page.getByRole('button', { name: /Send message/ }).click();
+  await page.locator('#contactForm button[type="submit"]').click();
 
   expect(submissions).toBe(0);
   await expect(page.locator('#contactConsent')).not.toBeChecked();
@@ -130,13 +152,14 @@ test('Verify that a contact submission is sent and success is announced', async 
   );
   await page.reload();
 
+  await page.locator('#contactFormOpen').click();
   await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
   await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
   await page
     .getByRole('textbox', { name: 'Message' })
     .fill('I would like to discuss a role.');
   await page.getByLabel(/I agree that my name/).check();
-  await page.getByRole('button', { name: /Send message/ }).click();
+  await page.locator('#contactForm button[type="submit"]').click();
 
   await expect(page.locator('#contactFormStatus')).toContainText(
     'Thanks for your message'
@@ -165,13 +188,14 @@ test('Verify that a failed contact submission preserves entered values', async (
   );
   await page.reload();
 
+  await page.locator('#contactFormOpen').click();
   await page.getByRole('textbox', { name: 'Name' }).fill('Taylor Visitor');
   await page.getByRole('textbox', { name: 'Email' }).fill('taylor@example.com');
   await page
     .getByRole('textbox', { name: 'Message' })
     .fill('Please contact me.');
   await page.getByLabel(/I agree that my name/).check();
-  await page.getByRole('button', { name: /Send message/ }).click();
+  await page.locator('#contactForm button[type="submit"]').click();
 
   await expect(page.locator('#contactFormStatus')).toContainText(
     'could not be sent'
