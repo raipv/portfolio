@@ -54,6 +54,15 @@ server-side functions used by the contact form and visit tracking.
 
 ## Reviewing stored data
 
+The migration sets the database's default timezone to `Asia/Kolkata` (IST).
+This changes how `timestamptz` values are displayed; it does not shift or rewrite
+the stored instants. The setting applies to new database sessions, so reconnect
+existing sessions after applying the migration. Verify it in the SQL Editor:
+
+```sql
+show timezone;
+```
+
 - View contact submissions in the Supabase dashboard under **Table Editor** →
   `contact_submissions`.
 - View visit totals by date and page in the SQL Editor:
