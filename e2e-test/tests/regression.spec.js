@@ -1,6 +1,27 @@
 /* eslint-env node */
 const { test, expect } = require('@playwright/test');
 
+const contrastRatio = (foreground, background) => {
+  const luminance = (color) => {
+    const channels = color
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((channel) => {
+        const normalized = Number(channel) / 255;
+        return normalized <= 0.04045
+          ? normalized / 12.92
+          : ((normalized + 0.055) / 1.055) ** 2.4;
+      });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const foregroundLuminance = luminance(foreground);
+  const backgroundLuminance = luminance(background);
+  return (
+    (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
+    (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)
+  );
+};
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.PORTFOLIO_BACKEND = {
@@ -338,6 +359,61 @@ test('Verify that theme changes update visual, accessible, and browser theme-col
   await expect(body).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(body).toHaveAttribute('data-theme', 'light');
+});
+
+test('Verify that the three primary actions share a visible design in light and dark themes', async ({
+  page,
+}) => {
+  const buttons = [
+    page.getByRole('link', { name: /Explore my work/ }),
+    page.getByRole('link', { name: /Download CV/ }),
+    page.locator('#contactFormOpen'),
+  ];
+
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((selectedTheme) => {
+      localStorage.setItem('theme', selectedTheme);
+    }, theme);
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-theme', theme);
+
+    const styles = await Promise.all(
+      buttons.map((button) =>
+        button.evaluate((element) => {
+          const style = getComputedStyle(element);
+
+          return {
+            display: style.display,
+            backgroundColor: style.backgroundColor,
+            color: style.color,
+            border: style.border,
+            borderRadius: style.borderRadius,
+            minHeight: style.minHeight,
+            gap: style.gap,
+            padding: style.padding,
+            fontFamily: style.fontFamily,
+            fontSize: style.fontSize,
+            fontWeight: style.fontWeight,
+            lineHeight: style.lineHeight,
+          };
+        })
+      )
+    );
+
+    for (const style of styles) {
+      expect(style).toEqual(styles[0]);
+      expect(
+        contrastRatio(style.color, style.backgroundColor)
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const footerBackground = await page
+      .locator('footer.site-footer')
+      .evaluate((footer) => getComputedStyle(footer).backgroundColor);
+    expect(
+      contrastRatio(styles[2].backgroundColor, footerBackground)
+    ).toBeGreaterThanOrEqual(3);
+  }
 });
 
 test('Verify that the Updates dialog shows the current update and closes with Escape or its button', async ({

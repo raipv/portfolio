@@ -37,14 +37,18 @@ site unless `BASE_URL` is explicitly set.
 
 ## Detailed regression coverage
 
-The regression spec adds three deeper checks:
+The regression spec adds these deeper checks:
 
 1. **Navigation and contact actions:** follows each primary navigation link,
    verifies its destination section, and checks the CV download, email, GitHub,
    and LinkedIn targets.
 2. **Theme state:** checks that the toggle's accessible label, pressed state,
    body theme, and browser theme color stay in sync and persist across reloads.
-3. **Updates dialog:** verifies the current update and indicator state, then
+3. **Primary action buttons:** verifies that Explore my work, Download CV, and
+   Send message use the same design and have at least 4.5:1 text contrast in
+   both light and dark themes; it also checks at least 3:1 contrast between
+   Send message and the footer background.
+4. **Updates dialog:** verifies the current update and indicator state, then
    checks dismissal with Escape and the close button.
 
 ## Install and run locally

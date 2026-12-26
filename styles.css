@@ -267,24 +267,24 @@ button {
   justify-content: center;
   gap: 20px;
   padding: 0 19px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--display);
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.6;
   text-decoration: none;
 }
 
 .button-primary {
-  background: var(--green-dark);
-  color: #f5f8ee;
+  background: var(--lime);
+  color: #18251f;
 }
 
 .button-secondary {
   border: 1px solid var(--green);
   background: transparent;
   color: var(--green);
-}
-
-body[data-theme='dark'] .button-primary {
-  color: #18251f;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -939,16 +939,6 @@ body[data-theme='dark'] .site-footer {
   gap: 20px;
   border-top: 1px solid rgb(242 245 239 / 18%);
   font-size: 9px;
-}
-
-.footer-contact-trigger {
-  min-height: 36px;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 0;
-  font: inherit;
-  font-size: 10px;
-  cursor: pointer;
 }
 
 .footer-inner a {

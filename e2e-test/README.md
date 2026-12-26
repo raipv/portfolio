@@ -4,6 +4,12 @@ The Playwright smoke and regression specs cover navigation, profile image and
 CV, contact links and contact form behavior, analytics consent, theme behavior,
 the Updates dialog, and a narrow mobile layout.
 
+The regression suite also verifies that **Explore my work**, **Download CV**,
+and **Send message** share the same primary-button design and maintain at least
+4.5:1 text contrast in both light and dark themes. The Send message button also
+maintains at least 3:1 contrast against the footer. The requirement is recorded
+in the [business analysis](../BUSINESS_ANALYSIS.md).
+
 ## Run locally
 
 From the repository root, install the E2E dependencies and Chromium once:
