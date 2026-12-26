@@ -308,7 +308,9 @@ test('Verify that page views are recorded only when the Updates button is clicke
         'sb_publishable_test_key_for_e2e'
       );
       expect(route.request().headers().authorization).toBeUndefined();
-      expect(route.request().postDataJSON()).toEqual({ pagePath: '/' });
+      expect(route.request().postDataJSON()).toEqual({
+        pagePath: new URL(page.url()).pathname,
+      });
       await route.fulfill({
         status: 201,
         contentType: 'application/json',
