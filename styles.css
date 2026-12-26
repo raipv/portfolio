@@ -310,6 +310,12 @@ button {
   text-underline-offset: 4px;
 }
 
+.text-link:visited,
+.text-link:focus,
+.text-link:active {
+  color: inherit;
+}
+
 .text-link:hover {
   color: var(--coral);
 }
