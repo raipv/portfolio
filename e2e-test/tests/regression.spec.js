@@ -86,6 +86,28 @@ test('Verify that the contact form opens as a popup and stays unavailable until 
   await expect(openButton).toBeFocused();
 });
 
+test('Verify that the bottom Send message button reveals the existing contact form', async ({
+  page,
+}) => {
+  const footer = page.locator('footer.site-footer');
+  const openButton = footer.getByRole('button', { name: /Send message/ });
+  const dialog = page.getByRole('dialog', { name: 'Send a message' });
+
+  await openButton.scrollIntoViewIfNeeded();
+  await expect(openButton).toBeInViewport();
+  await expect(openButton).toHaveAttribute('aria-controls', 'contactDialog');
+  await expect(openButton).toHaveAttribute('aria-expanded', 'false');
+
+  await openButton.click();
+
+  await expect(dialog).toBeVisible();
+  await expect(openButton).toHaveAttribute('aria-expanded', 'true');
+  await expect(dialog).toBeInViewport();
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Email' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Message' })).toBeVisible();
+});
+
 test.describe('Mobile contact form', () => {
   test.use({
     hasTouch: true,
