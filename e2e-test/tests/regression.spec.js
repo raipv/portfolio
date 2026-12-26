@@ -289,7 +289,7 @@ test('Verify that a failed contact submission preserves entered values', async (
   );
 });
 
-test('Verify that page views are recorded only after analytics consent', async ({
+test('Verify that page views are recorded only when the Updates button is clicked', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -299,9 +299,6 @@ test('Verify that page views are recorded only after analytics consent', async (
       enabled: true,
     };
   });
-  await page.evaluate(() =>
-    localStorage.removeItem('portfolio-analytics-consent')
-  );
   let recordedVisits = 0;
   await page.route(
     'https://test-project.supabase.co/functions/v1/track-visit',
@@ -321,14 +318,12 @@ test('Verify that page views are recorded only after analytics consent', async (
   );
   await page.reload();
 
-  await expect(page.locator('#analyticsConsent')).toBeVisible();
+  await expect(page.locator('#analyticsConsent')).toHaveCount(0);
+  await expect(page.locator('#privacySettings')).toHaveCount(0);
   expect(recordedVisits).toBe(0);
-  await page.getByRole('button', { name: 'Allow analytics' }).click();
-  await expect(page.locator('#analyticsConsent')).toBeHidden();
+  await page.getByRole('button', { name: 'Updates' }).click();
+  await expect(page.getByRole('dialog', { name: 'Updates' })).toBeVisible();
   await expect.poll(() => recordedVisits).toBe(1);
-
-  await page.getByRole('button', { name: 'Privacy settings' }).click();
-  await expect(page.locator('#analyticsConsent')).toBeVisible();
 });
 
 test('Verify that theme changes update visual, accessible, and browser theme-color states across reloads', async ({

@@ -48,8 +48,9 @@ The regression spec adds these deeper checks:
    Send message use the same design and have at least 4.5:1 text contrast in
    both light and dark themes; it also checks at least 3:1 contrast between
    Send message and the footer background.
-4. **Updates dialog:** verifies the current update and indicator state, then
-   checks dismissal with Escape and the close button.
+4. **Updates and visit tracking:** verifies the current update and indicator
+   state, checks dismissal with Escape and the close button, and confirms a
+   visit is recorded only when the Updates button is clicked.
 
 ## Install and run locally
 

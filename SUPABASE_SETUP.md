@@ -1,7 +1,7 @@
 # Supabase setup
 
 The site remains static on GitHub Pages. Supabase provides the database and
-server-side functions used by the contact form and optional analytics.
+server-side functions used by the contact form and visit tracking.
 
 ## Configure a Supabase project
 
@@ -49,8 +49,8 @@ server-side functions used by the contact form and optional analytics.
    are deployed and verified.
 
 6. After confirming both functions and the migration work, set `enabled` to
-   `true`. Deploy the site to GitHub Pages and test the form and consent prompt
-   on the deployed domain.
+   `true`. Deploy the site to GitHub Pages and test the form and
+   Updates-triggered visit tracking on the deployed domain.
 
 ## Reviewing stored data
 
@@ -68,16 +68,16 @@ server-side functions used by the contact form and optional analytics.
   order by visit_date desc, visits desc;
   ```
 
-Analytics are sent only after the visitor chooses **Allow analytics**. The
-analytics table stores page paths and timestamps only; it does not store raw
-IP addresses, names, email addresses, or messages. Visitors can change their
-choice using **Privacy settings** in the footer.
+Each click on the **Updates** button records a visit. There is no analytics
+consent prompt or Privacy settings control. The analytics table stores page
+paths and timestamps only; it does not store raw IP addresses, names, email
+addresses, or messages.
 
 The contact form requires explicit consent before submission. It includes
 server-side field validation and a honeypot; inspect the Supabase dashboard
 regularly and add stronger anti-spam controls before promoting the form widely.
-The consent notice also explains that submitted contact details are sent to the
-configured Slack channel.
+The form's consent text also explains that submitted contact details are sent
+to the configured Slack channel.
 These functions are public endpoints because the static site has no user login.
 The CORS origin list controls browser access, not direct HTTP clients. Add a
 server-verified anti-spam control such as Turnstile or rate limiting before

@@ -950,75 +950,6 @@ body[data-theme='dark'] .site-footer {
   color: var(--lime);
 }
 
-.privacy-settings {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #f2f5ef;
-  font: inherit;
-  font-size: inherit;
-  cursor: pointer;
-}
-
-.privacy-settings:hover {
-  color: var(--lime);
-}
-
-.analytics-consent {
-  position: fixed;
-  z-index: 30;
-  right: 20px;
-  bottom: 20px;
-  display: flex;
-  width: min(560px, calc(100% - 40px));
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 12px 40px rgb(20 35 30 / 20%);
-}
-
-.analytics-consent[hidden],
-.privacy-settings[hidden] {
-  display: none;
-}
-
-.analytics-consent strong {
-  font-size: 14px;
-}
-
-.analytics-consent p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.consent-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.consent-actions button {
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.consent-actions button:last-child {
-  border-color: var(--green-dark);
-  background: var(--green-dark);
-  color: #f5f8ee;
-}
-
 .reveal {
   opacity: 1;
   transform: none;
@@ -1297,20 +1228,6 @@ body[data-theme='dark'] .site-footer {
 
   .contact-content h2 {
     font-size: 50px;
-  }
-
-  .analytics-consent {
-    right: 10px;
-    top: 76px;
-    bottom: auto;
-    width: calc(100% - 20px);
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px;
-  }
-
-  .consent-actions button {
-    font-size: 10px;
   }
 
   .contact-email {
