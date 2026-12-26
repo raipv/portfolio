@@ -62,7 +62,7 @@
     });
   }
 
-  // ----- Contact form and optional, consent-based analytics -----
+  // ----- Contact form and optional visit tracking -----
   const backend = window.PORTFOLIO_BACKEND || {};
   const supabaseUrl =
     typeof backend.supabaseUrl === 'string'
@@ -195,28 +195,6 @@
     });
   }
 
-  const analyticsConsent = document.getElementById('analyticsConsent');
-  const analyticsAllow = document.getElementById('analyticsAllow');
-  const analyticsDecline = document.getElementById('analyticsDecline');
-  const privacySettings = document.getElementById('privacySettings');
-  const analyticsConsentKey = 'portfolio-analytics-consent';
-
-  function getAnalyticsConsent() {
-    try {
-      return localStorage.getItem(analyticsConsentKey);
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function setAnalyticsConsent(value) {
-    try {
-      localStorage.setItem(analyticsConsentKey, value);
-    } catch (error) {
-      // Remember the choice for this page even if storage is unavailable.
-    }
-  }
-
   async function recordPageView() {
     try {
       const response = await fetch(`${supabaseUrl}/functions/v1/track-visit`, {
@@ -239,47 +217,6 @@
         'Portfolio analytics could not record this visit.',
         error
       );
-    }
-  }
-
-  function applyAnalyticsChoice(choice) {
-    setAnalyticsConsent(choice);
-    if (analyticsConsent) {
-      analyticsConsent.hidden = true;
-    }
-    if (privacySettings) {
-      privacySettings.hidden = false;
-    }
-    if (choice === 'yes') {
-      recordPageView();
-    }
-  }
-
-  if (backendConfigured && analyticsConsent) {
-    const savedConsent = getAnalyticsConsent();
-    analyticsConsent.hidden = savedConsent === 'yes' || savedConsent === 'no';
-    if (privacySettings) {
-      privacySettings.hidden = false;
-    }
-    if (savedConsent === 'yes') {
-      recordPageView();
-    }
-    if (analyticsAllow) {
-      analyticsAllow.addEventListener('click', () => {
-        applyAnalyticsChoice('yes');
-      });
-    }
-    if (analyticsDecline) {
-      analyticsDecline.addEventListener('click', () => {
-        applyAnalyticsChoice('no');
-      });
-    }
-    if (privacySettings) {
-      privacySettings.addEventListener('click', () => {
-        if (analyticsConsent) {
-          analyticsConsent.hidden = false;
-        }
-      });
     }
   }
 
@@ -314,6 +251,9 @@
     }
 
     updatesOpen.addEventListener('click', () => {
+      if (backendConfigured) {
+        recordPageView();
+      }
       if (typeof updatesDialog.showModal === 'function') {
         updatesDialog.showModal();
       } else {

@@ -1,8 +1,8 @@
 # Portfolio E2E tests
 
 The Playwright smoke and regression specs cover navigation, profile image and
-CV, contact links and contact form behavior, analytics consent, theme behavior,
-the Updates dialog, and a narrow mobile layout.
+CV, contact links and contact form behavior, visit tracking from the Updates
+button, theme behavior, the Updates dialog, and a narrow mobile layout.
 
 The regression suite also verifies that **Explore my work**, **Download CV**,
 and **Send message** share the same primary-button design and maintain at least
